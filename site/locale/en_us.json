@@ -1,9 +1,9 @@
 {
   "site": {
     "name": "MVP race",
-    "tagline": "2026-27 NBA · through Dec 23",
+    "tagline": "2026-27 NBA · through December 23",
     "title": "The 2026-27 NBA MVP race, scored",
-    "description": "Every 2026-27 NBA player, one formula, and a ranked MVP race built from the advanced box score.",
+    "description": "Every 2026-27 NBA player, one number, and a ranked MVP race built from the advanced box score.",
     "language": "en-US"
   },
   "nav": {
@@ -18,19 +18,19 @@
   "hero": {
     "kicker": "2026-27 regular season · through December 23, 2026",
     "title": "The MVP race, scored.",
-    "lede": "Every NBA player, one formula. The board weighs scoring, creation, defense, rebounding, impact, and team success, then adjusts for games played to rank the 195 players who qualify.",
-    "primaryCta": "Jump to the board",
-    "secondaryCta": "How the score works",
-    "leaderLabel": "Race leader",
+    "lede": "Every player in the league this season, boiled down to one number. It blends scoring, playmaking, defense, rebounding, overall impact, and team success, then trims the total for games missed. 195 players have played enough to qualify.",
+    "primaryCta": "See the board",
+    "secondaryCta": "How the formula works",
+    "leaderLabel": "Leading the race",
     "leaderScoreLabel": "MVP score",
-    "leaderOutOf": "of 100",
-    "leaderLine": "{pts} points, {reb} rebounds, {ast} assists per game for a {wins}-{losses} team.",
+    "leaderOutOf": "out of 100",
+    "leaderLine": "{pts} points, {reb} rebounds, and {ast} assists a game for a {wins}-{losses} team.",
     "leaderLink": "See the full breakdown"
   },
   "board": {
     "kicker": "The board",
-    "title": "Top 10 of the race",
-    "lede": "Ten names lead the race through {date}. Open any player to see the component breakdown behind the score.",
+    "title": "Top 10 right now",
+    "lede": "Ten names lead the race through {date}. Open any player to see exactly how his score was built.",
     "caption": "MVP race standings, top 10",
     "colRank": "Rank",
     "colPlayer": "Player",
@@ -48,114 +48,114 @@
   },
   "home": {
     "sourceTitle": "Where the numbers come from",
-    "sourceBody": "Per-game stats, advanced stats, and standings come from Basketball-Reference for the 2026-27 regular season, retrieved {date}. Every score is recomputed from that snapshot, and the scoring script and data file ship with the site.",
+    "sourceBody": "Per-game stats, advanced stats, and standings come from Basketball-Reference for the 2026-27 season, pulled on {date}. Every score is recalculated from that snapshot, and the data file and scoring script ship with the site.",
     "sourceLink": "Basketball-Reference 2026-27",
     "creditsLink": "Credits"
   },
   "formula": {
     "kicker": "The formula",
     "title": "How the score works",
-    "lede": "Six weighted percentiles, multiplied by availability. Each input is a percentile rank among qualified players, so a 90 puts a player in the top ten percent of the board.",
+    "lede": "Six pieces, each ranked against the 195 qualified players. A score of 90 means a player sits in the top tenth of the board on that piece.",
     "weights": [
       [
         "Scoring",
         "0.30",
-        "Points per game scaled by true shooting against the league average of {leagueTs}. Efficient volume moves this most."
+        "Points per game, adjusted for how efficiently the player scores. Volume matters, and efficient volume matters more."
       ],
       [
         "Creation",
         "0.16",
-        "Assist percentage (60 percent) and assist-to-turnover ratio (40 percent)."
+        "A mix of assist percentage and assist-to-turnover ratio. It rewards the passer who sets up a real share of his team's baskets without giving the ball away."
       ],
       [
         "Defense",
         "0.16",
-        "Defensive box plus-minus (50 percent), steal percentage (30 percent), and block percentage (20 percent)."
+        "Defensive box plus-minus, plus steal and block rates. Those rates account for minutes and pace, which raw steal and block totals do not."
       ],
       [
         "Rebounding",
         "0.08",
-        "Total rebound percentage, which adjusts for minutes and pace. It is an 8 percent weight because rebounding tracks position more than winning."
+        "Rebound percentage: the share of available boards a player grabs while he is on the floor. It gets a smaller weight because rebounding says more about position than winning."
       ],
       [
         "Impact",
         "0.20",
-        "Box plus-minus (40 percent), win shares per 48 minutes (30 percent), and PER (30 percent). Three summary metrics blended so one quirk does not decide the category."
+        "Three public catch-all metrics, averaged: BPM, win shares per 48 minutes, and PER. If one formula has a quirk, the other two keep it honest."
       ],
       [
         "Team success",
         "0.10",
-        "The player's team win percentage, ranked among the board."
+        "How much the player's team wins. At 10 percent it works as a tiebreaker, not the whole case."
       ]
     ],
     "availabilityTitle": "Availability",
-    "availabilityText": "Square root of games played divided by team games. Missing time lowers the whole score rather than disqualifying a season.",
+    "availabilityText": "Square root of games played divided by team games. Miss a few games and your score dips; miss a chunk of the season and it really hurts.",
     "eligibilityTitle": "Who qualifies",
-    "eligibilityText": "At least {minGames} games and {minMpg} minutes per game. That puts {qualified} of {total} players on the board this season. Everyone else still has a page with their stats.",
+    "eligibilityText": "Players need at least {minGames} games and {minMpg} minutes a game to make the board. That leaves {qualified} of {total} this season. Everyone else still has a page with their stats.",
     "advancedTitle": "Advanced stats in the tables",
-    "advancedText": "The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM directly. Player pages also list eFG%, USG%, TOV%, WS, OBPM, and VORP for context. The top-10 board shows TS%, BPM, and WS/48, and the all-players table sorts on every one of them.",
-    "note": "Percentiles split ties evenly. Raw inputs come from Basketball-Reference per-game and advanced tables and the standings."
+    "advancedText": "The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM straight from the advanced box score. Player pages also show eFG%, USG%, TOV%, WS, OBPM, and VORP for context. The top-10 board shows TS%, BPM, and WS/48, and the all-players table sorts on all of them.",
+    "note": "Ties split evenly. Numbers come from Basketball-Reference's per-game and advanced tables and the standings."
   },
   "method": {
     "title": "Method",
-    "lede": "The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.",
+    "lede": "The model is small on purpose: six weighted percentiles and an availability multiplier, all recomputable from the published data file.",
     "sections": [
       [
         "The formula",
-        "MVP score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100."
+        "The six weights add up to 1.00, so a player who finished 100th percentile on every input would score 100. Every input is a percentile among the 195 qualified players, and availability multiplies the total."
       ],
       [
         "Scoring",
-        "Points per game multiplied by true shooting, divided by the league average of .574. Volume counts, and efficient volume counts more."
+        "Points per game multiplied by true shooting, divided by the league average of .574. It is a way of asking how much a player scores and how well he does it."
       ],
       [
         "Creation",
-        "A blend of assist percentage (60 percent) and assist-to-turnover ratio (40 percent). Assist percentage measures the share of teammate baskets a player creates while on the floor, so it rewards real playmaking rather than raw assist totals."
+        "Assist percentage counts for 60 percent, assist-to-turnover ratio for 40. Assist percentage measures the share of his team's baskets a player sets up while he is on the floor, so it rewards real playmaking instead of raw assist totals."
       ],
       [
         "Defense",
-        "A blend of defensive box plus-minus (50 percent), steal percentage (30 percent), and block percentage (20 percent). The rate stats adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still an estimate, so it misses matchup difficulty and scheme."
+        "Defensive box plus-minus is half the score; steal percentage and block percentage split the rest. The rates adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still a rough estimate: it cannot see who a player guards or how his team schemes."
       ],
       [
         "Rebounding",
-        "Percentile of total rebound percentage (TRB%), the share of available rebounds a player grabs while on the floor. The 8 percent weight reflects that rebounding tracks position more than winning."
+        "Rebound percentage is the share of available rebounds a player grabs while he is on the floor. It only gets 8 percent because rebounding tracks position more than winning."
       ],
       [
         "Impact",
-        "A blend of box plus-minus (40 percent), win shares per 48 minutes (30 percent), and PER (30 percent). Three public summary metrics, averaged so no single formula's quirk decides the category. At 20 percent, this is the second-heaviest weight."
+        "BPM (40 percent), win shares per 48 minutes (30 percent), and PER (30 percent), averaged together. Three public summary metrics, so no single formula's quirk decides the category. At 20 percent, it is the second-heaviest weight."
       ],
       [
         "Team success",
-        "Percentile of the player's team win percentage. Winning has always mattered to voters; at 10 percent, team record works as a tiebreaker rather than the whole argument."
+        "The player's team win percentage, ranked against the rest of the board. Winning has always mattered to voters. At 10 percent, it breaks ties more than it makes cases."
       ],
       [
         "Availability",
-        "Square root of games played divided by the team's games. The square root softens the penalty: missing 5 of 29 games costs about 9 percent of the score, not 17."
+        "Square root of games played divided by team games. The square root keeps the penalty fair: missing 5 of 29 games costs about 9 percent of the score, not 17."
       ],
       [
         "Advanced stats on the site",
-        "Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound, and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM; the rest sit beside them for context. The top-10 board and the all-players table carry the same columns, and every column sorts."
+        "Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound, and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM; the rest sit alongside for context. The top-10 board and the all-players table carry the same columns, and every column sorts."
       ],
       [
         "Who qualifies",
-        "At least 20 games and 20 minutes per game. That leaves 195 of 501 players on the board; short samples like Anthony Edwards' 4 games sit out."
+        "20 games and 20 minutes a game. That leaves 195 of 501 players on the board. Short samples like Anthony Edwards' 4 games sit it out."
       ],
       [
         "What it does not measure",
-        "It leaves out clutch performance, playoff results, defensive matchups, lineup context, and injury timing. Think of it as a box-score argument you can audit, not a prediction of the award."
+        "Clutch shots, playoffs, matchups, lineup context, and when a player missed time. Think of it as a box-score argument you can check, not a prediction of the trophy."
       ]
     ],
     "workedTitle": "Worked example: {name}",
-    "workedBody": "Through {date}: {pts} points, {reb} rebounds, {ast} assists, {ts} true shooting in {g} of {teamGames} games for a {wins}-{losses} team.",
+    "workedBody": "Through {date}: {pts} points, {reb} rebounds, and {ast} assists a game on {ts} true shooting, in {g} of {teamGames} games for a {wins}-{losses} team.",
     "workedNote": "Weighted total {weighted} × availability {availability} = {score}.",
     "sourceTitle": "Data and code",
-    "sourceBody": "Stats and standings come from Basketball-Reference's 2026-27 per-game, advanced, and standings tables, retrieved {date}. The data snapshot, scoring script, and build script live in the site repository.",
+    "sourceBody": "Stats and standings come from Basketball-Reference's 2026-27 per-game, advanced, and standings tables, pulled on {date}. The data snapshot, scoring script, and build script live in the site repository.",
     "sourceLink": "Basketball-Reference 2026-27",
     "creditsLink": "Credits"
   },
   "players": {
     "title": "All players",
-    "lede": "Every player who has logged a minute this regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.",
+    "lede": "Everyone who has set foot on the floor this regular season. Sort by any column, filter by team or position, or open a row for the full breakdown.",
     "searchLabel": "Search players",
     "searchPlaceholder": "Name or team",
     "teamLabel": "Team",
@@ -218,7 +218,7 @@
     "scoreLabel": "MVP score",
     "rankLabel": "Rank #{rank} of {total} qualified",
     "notQualifiedTitle": "Not on the MVP board",
-    "notQualifiedBody": "Has played {g} games at {mp} minutes per game. The board requires {minGames} games and {minMpg} minutes per game.",
+    "notQualifiedBody": "Has played {g} games at {mp} minutes a game. The board requires {minGames} games and {minMpg} minutes a game.",
     "perGameTitle": "Per game",
     "advancedTitle": "Advanced",
     "breakdownTitle": "Score breakdown",
@@ -248,7 +248,7 @@
     "inputFinal": "{weighted} × {factor}",
     "percentileOf": "{pct} of 100",
     "noteLabel": "Reading the breakdown",
-    "noteBody": "Percentiles compare {name} with the {total} qualified players. Points are weight × percentile × 100 before the availability multiplier. The final row applies √(games ÷ team games).",
+    "noteBody": "Percentiles rank {name} against the {total} qualified players. Points are weight × percentile × 100, before the availability multiplier. The last row applies √(games ÷ team games).",
     "boardLink": "Back to the board",
     "playersLink": "All players",
     "prevLabel": "Previous on the board",
@@ -280,7 +280,7 @@
     }
   },
   "footer": {
-    "built": "A statistical model of the 2026-27 MVP race, built on Basketball-Reference data.",
+    "built": "A stats model of the 2026-27 MVP race, built on Basketball-Reference data.",
     "dataNote": "Stats through {date}.",
     "source": "Data source",
     "players": "All players",

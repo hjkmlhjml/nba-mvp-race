@@ -193,6 +193,20 @@ code, kbd, samp, pre {
   color: var(--text-muted);
   margin: 0 0 var(--space-3);
 }
+
+/* One rule for mono micro-labels: uppercase with tracking.
+   Headings, prose, buttons and nav stay sentence case. */
+.kicker,
+.brand__meta,
+.block-title,
+.leader-card__label,
+.player-rank__label,
+table.data thead th,
+table.data thead th .sort-btn,
+.breakdown thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
 h1, h2, h3, h4 { line-height: var(--leading-snug); letter-spacing: -0.01em; margin: 0; font-weight: var(--weight-medium); }
 .lede {
   font-size: var(--text-lg);
