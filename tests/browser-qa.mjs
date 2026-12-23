@@ -74,6 +74,8 @@ log("leader card shows #1 Giannis 86.6", home.leader === "Giannis Antetokounmpo"
 log("board has 10 rows and starts with the leader", home.boardRows === 10 && home.firstRow === home.leader, `${home.boardRows} rows, first=${home.firstRow}, last=${home.lastRow}`);
 const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".board thead th")].map((th) => th.textContent.trim()));
 log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].every((h) => boardHeads.includes(h)), boardHeads.join(" | "));
+const homeAdvancedNote = await page.evaluate(() => document.body.textContent.includes("Advanced stats in the tables"));
+log("home formula section carries the advanced stats note", homeAdvancedNote, String(homeAdvancedNote));
 
 // ---------- theme toggle by keyboard ----------
 await page.focus("[data-theme-toggle]");

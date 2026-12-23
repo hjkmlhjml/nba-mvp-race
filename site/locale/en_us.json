@@ -67,6 +67,8 @@
     "availabilityText": "Square root of games played divided by team games. Missing time lowers the whole score instead of disqualifying a season.",
     "eligibilityTitle": "Who qualifies",
     "eligibilityText": "At least {minGames} games and {minMpg} minutes per game. {qualified} of {total} players make the board this season; everyone else still appears on the all-players page with their stats.",
+    "advancedTitle": "Advanced stats in the tables",
+    "advancedText": "Every player page lists the full advanced line: TS%, eFG%, USG%, AST%, TRB%, TOV%, PER, WS, WS/48, OBPM, DBPM, BPM, and VORP. The top-10 board carries TS%, BPM and WS/48, and the all-players table sorts on every one of them.",
     "note": "Percentiles use average ranks for ties. Raw inputs come from Basketball-Reference per-game and advanced tables plus the standings."
   },
   "method": {

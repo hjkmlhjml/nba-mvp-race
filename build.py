@@ -315,6 +315,7 @@ class Site:
         <dl class="defs" style="margin-top: var(--space-6)">
           <div><dt>{esc(formula["availabilityTitle"])}</dt><dd>{esc(formula["availabilityText"])}</dd></div>
           <div><dt>{esc(formula["eligibilityTitle"])}</dt><dd>{esc(formula["eligibilityText"].format(minGames=self.model["minGames"], minMpg=self.model["minMpg"], qualified=self.meta["qualifiedCount"], total=self.meta["playerCount"]))}</dd></div>
+          <div><dt>{esc(formula["advancedTitle"])}</dt><dd>{esc(formula["advancedText"])}</dd></div>
         </dl>
         <p class="hero__note">{esc(formula["note"])}</p>
       </div>
