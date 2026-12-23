@@ -43,9 +43,21 @@
     stl: { type: "num", value: function (p) { return p.stl; } },
     blk: { type: "num", value: function (p) { return p.blk; } },
     tov: { type: "num", value: function (p) { return p.tov; } },
+    fgPct: { type: "num", value: function (p) { return p.fgPct; } },
+    fg3Pct: { type: "num", value: function (p) { return p.fg3Pct; } },
     ts: { type: "num", value: function (p) { return p.ts; } },
+    efg: { type: "num", value: function (p) { return p.efg; } },
     usg: { type: "num", value: function (p) { return p.usg; } },
+    astPct: { type: "num", value: function (p) { return p.astPct; } },
+    trbPct: { type: "num", value: function (p) { return p.trbPct; } },
+    tovPct: { type: "num", value: function (p) { return p.tovPct; } },
+    per: { type: "num", value: function (p) { return p.per; } },
+    ws: { type: "num", value: function (p) { return p.ws; } },
+    ws48: { type: "num", value: function (p) { return p.ws48; } },
+    obpm: { type: "num", value: function (p) { return p.obpm; } },
+    dbpm: { type: "num", value: function (p) { return p.dbpm; } },
     bpm: { type: "num", value: function (p) { return p.bpm; } },
+    vorp: { type: "num", value: function (p) { return p.vorp; } },
     rank: { type: "num", value: function (p) { return p.rank; } },
     score: { type: "num", value: function (p) { return p.score; } }
   };
@@ -216,16 +228,30 @@
       case "pos":
         cell.textContent = player.pos;
         return cell;
-      case "ts":
-        cell.textContent = player.ts ? fmt(player.ts * 100, 1) : "—";
+      case "fgPct":
+      case "fg3Pct":
+      case "efg":
+      case "ts": {
+        var v = player[key];
+        cell.textContent = v === null || v === undefined ? "—" : fmt(v * 100, 1);
+        cell.className = "is-num" + (v === null || v === undefined ? " muted" : "");
+        return cell;
+      }
+      case "ws48":
+        cell.textContent = fmt(player.ws48, 3);
         cell.className = "is-num";
         return cell;
       case "usg":
-        cell.textContent = fmt(player.usg, 1);
-        cell.className = "is-num";
-        return cell;
+      case "astPct":
+      case "trbPct":
+      case "tovPct":
+      case "per":
+      case "ws":
+      case "obpm":
+      case "dbpm":
       case "bpm":
-        cell.textContent = fmt(player.bpm, 1);
+      case "vorp":
+        cell.textContent = fmt(player[key], 1);
         cell.className = "is-num";
         return cell;
       case "rank":
@@ -256,7 +282,7 @@
     }
   }
 
-  var COLUMN_ORDER = ["player", "team", "pos", "g", "mp", "pts", "reb", "ast", "stl", "blk", "tov", "ts", "usg", "bpm", "rank", "score"];
+  var COLUMN_ORDER = ["player", "team", "pos", "g", "mp", "pts", "reb", "ast", "stl", "blk", "tov", "fgPct", "fg3Pct", "ts", "efg", "usg", "astPct", "trbPct", "tovPct", "per", "ws", "ws48", "obpm", "dbpm", "bpm", "vorp", "rank", "score"];
 
   function renderPage() {
     clearState();

@@ -72,6 +72,8 @@ log("no backdrop-filter computed on home", home.backdrop === 0, `count=${home.ba
 log("no capsule radii on controls", home.capsule === 0, `count=${home.capsule}`);
 log("leader card shows #1 Giannis 86.6", home.leader === "Giannis Antetokounmpo" && home.score === "86.6", `${home.leader} ${home.score}`);
 log("board has 10 rows and starts with the leader", home.boardRows === 10 && home.firstRow === home.leader, `${home.boardRows} rows, first=${home.firstRow}, last=${home.lastRow}`);
+const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".board thead th")].map((th) => th.textContent.trim()));
+log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].every((h) => boardHeads.includes(h)), boardHeads.join(" | "));
 
 // ---------- theme toggle by keyboard ----------
 await page.focus("[data-theme-toggle]");
@@ -115,6 +117,10 @@ const firstPage = await page.evaluate(() => ({
 }));
 log("players renders 50 rows, 501 total, page 1 of 11", firstPage.rows === 50 && /501/.test(firstPage.status) && firstPage.pageLabel === "Page 1 of 11" && firstPage.prevDisabled && !firstPage.nextDisabled, JSON.stringify(firstPage));
 log("default sort is MVP score descending", firstPage.first === "Giannis Antetokounmpo" && /MVP/.test(firstPage.sortAttr || ""), `${firstPage.first} / ${firstPage.sortAttr}`);
+const explorerHeads = await page.evaluate(() => [...document.querySelectorAll(".explorer thead th")].map((th) => th.textContent.trim()));
+log("explorer exposes advanced columns (PER, WS/48, OBPM, DBPM, VORP, eFG%, AST%)", ["PER", "WS/48", "OBPM", "DBPM", "VORP", "eFG%", "AST%", "TRB%", "TOV%"].every((h) => explorerHeads.includes(h)), `${explorerHeads.length} columns: ${explorerHeads.join(" | ")}`);
+const stickyColumn = await page.evaluate(() => getComputedStyle(document.querySelector(".explorer tbody td:first-child")).position);
+log("player column is pinned while advanced columns scroll", stickyColumn === "sticky", stickyColumn);
 
 await page.click("#page-next");
 await wait(150);
@@ -141,6 +147,17 @@ const ptsAsc = await page.evaluate(() => document.querySelector("#players-body t
 log("second click sorts ascending", ptsAsc !== "Luka Dončić", ptsAsc);
 await page.click('.sort-btn[data-sort="score"]');
 await wait(150);
+
+// sort by an advanced column
+await page.click('.sort-btn[data-sort="vorp"]');
+await wait(200);
+const vorpSort = await page.evaluate(() => ({
+  first: document.querySelector("#players-body tr .player-cell").textContent.trim(),
+  th: document.querySelector('.sort-btn[data-sort="vorp"]').closest("th").getAttribute("aria-sort"),
+}));
+log("sort by VORP descending puts Victor Wembanyama first", vorpSort.first === "Victor Wembanyama" && vorpSort.th === "descending", JSON.stringify(vorpSort));
+await page.click('.sort-btn[data-sort="score"]');
+await wait(200);
 
 // search with accent folding
 await page.type("#player-search", "jokic");
@@ -236,6 +253,9 @@ const playerInfo = await page.evaluate(() => ({
   nextLink: document.querySelector(".neighbours a:last-child")?.getAttribute("href"),
 }));
 log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo" && playerInfo.score === "86.6" && /#1 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
+const facts = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".facts div")].map((d) => [d.querySelector("dt").textContent.trim(), d.querySelector("dd").textContent.trim()])));
+const blockTitles = await page.evaluate(() => [...document.querySelectorAll(".block-title")].map((e) => e.textContent.trim()));
+log("player page shows per-game and advanced stats grids", ["Per game", "Advanced"].every((t) => blockTitles.includes(t)) && facts["PER"] === "29.4" && facts["VORP"] === "2.3" && facts["OBPM"] === "6.3" && facts["DBPM"] === "2.3" && facts["eFG%"] === "61.3" && facts["WS/48"] === "0.231", JSON.stringify({ titles: blockTitles, PER: facts["PER"], VORP: facts["VORP"], eFG: facts["eFG%"], WS48: facts["WS/48"] }));
 log("breakdown has 5 components, 3 totals, bars", playerInfo.rows === 5 && playerInfo.foot.length === 3 && playerInfo.pcts.length === 5 && playerInfo.pcts.every((w) => parseFloat(w) > 0), `${playerInfo.rows} rows, ${playerInfo.pcts.join(",")}`);
 log("worked total matches score: 89.7 x 0.965", /89\.7/.test(playerInfo.foot[0]) && /0\.965/.test(playerInfo.foot[1]) && /86\.6/.test(playerInfo.foot[2]), playerInfo.foot.join(" | "));
 
@@ -263,7 +283,7 @@ const methodInfo = await page.evaluate(() => ({
   h2: [...document.querySelectorAll(".prose h2")].length,
   links: [...document.querySelectorAll(".note a")].map((a) => a.getAttribute("href")),
 }));
-log("method page: one h1, 9 sections, worked example links to #1", methodInfo.h1 === 1 && methodInfo.h2 === 9 && methodInfo.links.includes("players/antetgi01.html"), JSON.stringify(methodInfo));
+log("method page: one h1, 10 sections, worked example links to #1", methodInfo.h1 === 1 && methodInfo.h2 === 10 && methodInfo.links.includes("players/antetgi01.html"), JSON.stringify(methodInfo));
 
 // ---------- 320px ----------
 await page.setViewport({ width: 320, height: 720, isMobile: true, hasTouch: true });

@@ -88,6 +88,11 @@ def check_links(public: Path) -> None:
             parsed = urlparse(value)
             if parsed.path.startswith("/"):
                 target = (public / unquote(parsed.path).lstrip("/")).resolve()
+                if not target.exists():
+                    # project Pages build: links carry the /<repo>/ base path prefix
+                    trimmed = unquote(parsed.path).lstrip("/").split("/", 1)
+                    if len(trimmed) == 2:
+                        target = (public / trimmed[1]).resolve()
             elif parsed.path:
                 target = (path.parent / unquote(parsed.path)).resolve()
             else:
@@ -119,6 +124,17 @@ def check_data(public: Path) -> None:
         fail("scores are not descending in rank order")
     if any(p["score"] is not None for p in players if not p["qualified"]):
         fail("a non-qualified player carries a score")
+    advanced = ("ts", "efg", "usg", "astPct", "trbPct", "tovPct", "per", "ws", "ws48", "obpm", "dbpm", "bpm", "vorp")
+    for p in players:
+        for key in advanced:
+            if key not in p:
+                fail(f'{p["id"]}: advanced field {key} missing from explorer data')
+                break
+        else:
+            if p["ts"] is not None and not (0 <= p["ts"] <= 1.5):
+                fail(f'{p["id"]}: true shooting out of range')
+            if p["efg"] is not None and not (0 <= p["efg"] <= 1.5):
+                fail(f'{p["id"]}: effective field goal percentage out of range')
     for p in players:
         page = public / "players" / f'{p["id"]}.html'
         if not page.exists():
@@ -131,7 +147,7 @@ def check_data(public: Path) -> None:
     for page in (public / "players").glob("*.html"):
         if page.stem not in ids:
             fail(f"orphan player page {page.name}")
-    print(f"data: {len(players)} players, {len(qualified)} qualified, ranks and scores consistent, player pages match")
+    print(f"data: {len(players)} players, {len(qualified)} qualified, 13 advanced fields present, ranks and scores consistent, player pages match")
 
 
 def hex_to_rgb(value: str):

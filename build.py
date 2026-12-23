@@ -221,6 +221,9 @@ class Site:
             <td class="is-num">{f1(p["pts"])}</td>
             <td class="is-num">{f1(p["reb"])}</td>
             <td class="is-num">{f1(p["ast"])}</td>
+            <td class="is-num">{pct1(p["ts"])}</td>
+            <td class="is-num">{f1(p["bpm"])}</td>
+            <td class="is-num">{p["ws48"]:.3f}</td>
             <td><div class="score-cell"><strong>{f1(p["mvp"]["score"])}</strong>{self.score_bar(p["mvp"]["score"])}</div></td>
           </tr>"""
             )
@@ -280,6 +283,9 @@ class Site:
                 <th scope="col" class="is-num">{esc(board["colPts"])}</th>
                 <th scope="col" class="is-num">{esc(board["colReb"])}</th>
                 <th scope="col" class="is-num">{esc(board["colAst"])}</th>
+                <th scope="col" class="is-num">{esc(board["colTs"])}</th>
+                <th scope="col" class="is-num">{esc(board["colBpm"])}</th>
+                <th scope="col" class="is-num">{esc(board["colWs48"])}</th>
                 <th scope="col">{esc(board["colScore"])}</th>
               </tr>
             </thead>
@@ -358,9 +364,21 @@ class Site:
             ("stl", cols["stl"], True),
             ("blk", cols["blk"], True),
             ("tov", cols["tov"], True),
+            ("fgPct", cols["fgPct"], True),
+            ("fg3Pct", cols["fg3Pct"], True),
             ("ts", cols["ts"], True),
+            ("efg", cols["efg"], True),
             ("usg", cols["usg"], True),
+            ("astPct", cols["astPct"], True),
+            ("trbPct", cols["trbPct"], True),
+            ("tovPct", cols["tovPct"], True),
+            ("per", cols["per"], True),
+            ("ws", cols["ws"], True),
+            ("ws48", cols["ws48"], True),
+            ("obpm", cols["obpm"], True),
+            ("dbpm", cols["dbpm"], True),
             ("bpm", cols["bpm"], True),
+            ("vorp", cols["vorp"], True),
             ("rank", cols["rank"], True),
             ("score", cols["score"], True),
         ]
@@ -419,7 +437,7 @@ class Site:
 {skeleton_rows}
         </div>
         <div class="table-wrap" id="players-table-wrap" tabindex="0" role="region" aria-label="{esc(L["caption"])}" hidden>
-          <table class="data">
+          <table class="data explorer">
             <caption>{esc(L["caption"])}</caption>
             <thead>
               <tr>
@@ -592,17 +610,25 @@ class Site:
           </div>
         </div>"""
 
-            stat_items = [
-                ("pts", f1(p["pts"])), ("reb", f1(p["reb"])), ("ast", f1(p["ast"])),
+            def pct_or_dash(value, digits=1):
+                return "—" if value is None else f"{value * 100:.{digits}f}"
+
+            per_game_items = [
+                ("mp", f1(p["mp"])), ("pts", f1(p["pts"])), ("reb", f1(p["reb"])), ("ast", f1(p["ast"])),
                 ("stl", f1(p["stl"])), ("blk", f1(p["blk"])), ("tov", f1(p["tov"])),
-                ("fgPct", f"{p['fgPct'] * 100:.1f}" if p["fgPct"] < 1.5 else f1(p["fgPct"])),
-                ("fg3Pct", f"{p['fg3Pct'] * 100:.1f}" if p["fg3Pct"] else "—"),
-                ("ftPct", f"{p['ftPct'] * 100:.1f}" if p["ftPct"] else "—"),
-                ("ts", pct1(p["ts"])), ("usg", f1(p["usg"])), ("bpm", f1(p["bpm"])),
-                ("per", f1(p["per"])), ("ws48", f"{p['ws48']:.3f}"),
+                ("fgPct", pct_or_dash(p["fgPct"])), ("fg3Pct", pct_or_dash(p["fg3Pct"])), ("ftPct", pct_or_dash(p["ftPct"])),
             ]
-            stat_cells = "\n".join(
-                f"            <div><dt>{esc(labels[key])}</dt><dd>{esc(value)}</dd></div>" for key, value in stat_items
+            advanced_items = [
+                ("ts", pct1(p["ts"])), ("efg", pct_or_dash(p["efg"])), ("usg", f1(p["usg"])),
+                ("astPct", f1(p["astPct"])), ("trbPct", f1(p["trbPct"])), ("tovPct", f1(p["tovPct"])),
+                ("per", f1(p["per"])), ("ws", f1(p["ws"])), ("ws48", f"{p['ws48']:.3f}"),
+                ("obpm", f1(p["obpm"])), ("dbpm", f1(p["dbpm"])), ("bpm", f1(p["bpm"])), ("vorp", f1(p["vorp"])),
+            ]
+            per_game_cells = "\n".join(
+                f"            <div><dt>{esc(labels[key])}</dt><dd>{esc(value)}</dd></div>" for key, value in per_game_items
+            )
+            advanced_cells = "\n".join(
+                f"            <div><dt>{esc(labels[key])}</dt><dd>{esc(value)}</dd></div>" for key, value in advanced_items
             )
 
             body = f"""  <main id="main">
@@ -617,9 +643,13 @@ class Site:
 
       <div class="player-layout">
         <div>
-          <p class="block-title">{esc(L["statsTitle"])}</p>
+          <p class="block-title">{esc(L["perGameTitle"])}</p>
           <dl class="facts">
-{stat_cells}
+{per_game_cells}
+          </dl>
+          <p class="block-title" style="margin-top: var(--space-6)">{esc(L["advancedTitle"])}</p>
+          <dl class="facts">
+{advanced_cells}
           </dl>
         </div>
 {breakdown}
@@ -702,8 +732,13 @@ class Site:
             "id": p["id"], "name": p["name"], "team": p["team"], "teamName": p["teamName"],
             "pos": p["pos"], "g": p["g"], "mp": round(p["mp"], 1), "pts": round(p["pts"], 1),
             "reb": round(p["reb"], 1), "ast": round(p["ast"], 1), "stl": round(p["stl"], 1),
-            "blk": round(p["blk"], 1), "tov": round(p["tov"], 1), "ts": round(p["ts"], 3),
-            "usg": round(p["usg"], 1), "bpm": round(p["bpm"], 1),
+            "blk": round(p["blk"], 1), "tov": round(p["tov"], 1),
+            "fgPct": round(p["fgPct"], 3), "fg3Pct": round(p["fg3Pct"], 3) if p["fg3Pct"] is not None else None,
+            "ts": round(p["ts"], 3), "efg": round(p["efg"], 3) if p["efg"] is not None else None,
+            "usg": round(p["usg"], 1), "astPct": round(p["astPct"], 1), "trbPct": round(p["trbPct"], 1),
+            "tovPct": round(p["tovPct"], 1), "per": round(p["per"], 1), "ws": round(p["ws"], 1),
+            "ws48": round(p["ws48"], 3), "obpm": round(p["obpm"], 1), "dbpm": round(p["dbpm"], 1),
+            "bpm": round(p["bpm"], 1), "vorp": round(p["vorp"], 1),
             "qualified": p["qualified"],
             "score": round(p["mvp"]["score"], 1) if p.get("mvp") else None,
             "rank": p["mvp"]["rank"] if p.get("mvp") else None,

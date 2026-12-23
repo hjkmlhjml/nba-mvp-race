@@ -1,6 +1,6 @@
 # NBA MVP race, scored
 
-A static site that shows every 2026-27 NBA player's stats and ranks the qualified field in an MVP race. Data: Basketball-Reference (through December 23, 2026). Built to the Pattygcoding Agent Standards.
+A static site that shows every 2026-27 NBA player's stats and ranks the qualified field in an MVP race. Data: Basketball-Reference (through December 23, 2026).
 
 ## Run it
 
@@ -51,9 +51,10 @@ public/                build output
 ## Pages
 
 - `/` hero, race leader card, top-10 board, formula summary, source note.
-- `/players.html` all 501 players: search (accent-insensitive), team and position filters, qualified-only toggle, sortable columns, 50 per page. Skeleton loading, empty, error + retry states.
+- `/players.html` all 501 players: search (accent-insensitive), team and position filters, qualified-only toggle, sortable columns, 50 per page. Columns cover per-game stats and the full advanced line (FG%, 3P%, TS%, eFG%, USG%, AST%, TRB%, TOV%, PER, WS, WS/48, OBPM, DBPM, BPM, VORP) plus the MVP score. Skeleton loading, empty, error + retry states.
 - `/method.html` formula, each input, availability, eligibility, limitations, worked example for the current leader.
-- `/players/<id>.html` stat line, MVP score and rank, component breakdown table with percentile bars, neighbours on the board. Unqualified players get their stats plus the reason they are off the board.
+- `/players/<id>.html` per-game and advanced stat grids, MVP score and rank, component breakdown table with percentile bars, neighbours on the board. Unqualified players get their stats plus the reason they are off the board.
+- The top-10 board on `/` shows PTS, REB, AST, TS%, BPM and WS/48 beside the score.
 - `/404.html` noindex.
 
 ## Checks

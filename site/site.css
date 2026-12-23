@@ -288,6 +288,23 @@ table.data .player-cell a { color: var(--text-primary); text-decoration: none; }
 table.data .player-cell a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
 table.data .muted { color: var(--text-muted); }
 
+/* Explorer: pin the player column while the advanced stats scroll */
+table.data.explorer th:first-child,
+table.data.explorer td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: var(--z-base);
+  background: var(--surface-canvas);
+  border-right: 1px solid var(--border-subtle);
+  min-width: 11rem;
+}
+table.data.explorer thead th:first-child { z-index: var(--z-sticky); }
+table.data.explorer tbody tr:hover td:first-child { background: var(--surface-sunken); }
+@media (max-width: 44rem) {
+  table.data.explorer th:first-child,
+  table.data.explorer td:first-child { position: static; min-width: 0; }
+}
+
 /* Leaderboard */
 .board td.rank { font-family: var(--font-mono); color: var(--text-muted); width: 3rem; }
 .board tr.is-first td.rank { color: var(--accent); }

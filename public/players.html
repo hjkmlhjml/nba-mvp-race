@@ -142,7 +142,7 @@
             </div>
         </div>
         <div class="table-wrap" id="players-table-wrap" tabindex="0" role="region" aria-label="2026-27 NBA player stats and MVP score" hidden>
-          <table class="data">
+          <table class="data explorer">
             <caption>2026-27 NBA player stats and MVP score</caption>
             <thead>
               <tr>
@@ -157,9 +157,21 @@
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="stl">STL</button></th>
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="blk">BLK</button></th>
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="tov">TOV</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="fgPct">FG%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="fg3Pct">3P%</button></th>
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="ts">TS%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="efg">eFG%</button></th>
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="usg">USG%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="astPct">AST%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="trbPct">TRB%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="tovPct">TOV%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="per">PER</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="ws">WS</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="ws48">WS/48</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="obpm">OBPM</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="dbpm">DBPM</button></th>
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="bpm">BPM</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="vorp">VORP</button></th>
                 <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="rank">Rank</button></th>
                 <th scope="col" class="is-num" aria-sort="descending"><button type="button" class="sort-btn" data-sort="score">MVP</button></th>
               </tr>
@@ -186,7 +198,7 @@
         </nav>
       </div>
     </footer>
-    <script>window.__I18N={"ui": {"themeToDark": "Switch to dark theme", "themeToLight": "Switch to light theme"}, "players": {"title": "All players", "lede": "Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.", "searchLabel": "Search players", "searchPlaceholder": "Name or team", "teamLabel": "Team", "teamAll": "All teams", "posLabel": "Position", "posAll": "All positions", "qualifiedLabel": "MVP-qualified only ({count})", "caption": "2026-27 NBA player stats and MVP score", "showing": "Showing", "to": "to", "of": "of", "playersWord": "players", "sortedBy": "Sorted by {column}, {direction}", "ascending": "ascending", "descending": "descending", "prev": "Previous", "next": "Next", "page": "Page {page} of {pages}", "loading": "Loading player stats", "errorTitle": "Player stats could not load", "errorBody": "The player data file did not arrive. Check your connection, then try again.", "retry": "Try again", "emptyTitle": "No players match", "emptyBody": "Try a shorter name, or clear the filters to see all 501 players.", "clear": "Clear filters", "notQualified": "—", "cols": {"player": "Player", "team": "Team", "pos": "Pos", "g": "G", "mp": "MP", "pts": "PTS", "reb": "REB", "ast": "AST", "stl": "STL", "blk": "BLK", "tov": "TOV", "ts": "TS%", "usg": "USG%", "bpm": "BPM", "rank": "Rank", "score": "MVP"}}};</script>
+    <script>window.__I18N={"ui": {"themeToDark": "Switch to dark theme", "themeToLight": "Switch to light theme"}, "players": {"title": "All players", "lede": "Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.", "searchLabel": "Search players", "searchPlaceholder": "Name or team", "teamLabel": "Team", "teamAll": "All teams", "posLabel": "Position", "posAll": "All positions", "qualifiedLabel": "MVP-qualified only ({count})", "caption": "2026-27 NBA player stats and MVP score", "showing": "Showing", "to": "to", "of": "of", "playersWord": "players", "sortedBy": "Sorted by {column}, {direction}", "ascending": "ascending", "descending": "descending", "prev": "Previous", "next": "Next", "page": "Page {page} of {pages}", "loading": "Loading player stats", "errorTitle": "Player stats could not load", "errorBody": "The player data file did not arrive. Check your connection, then try again.", "retry": "Try again", "emptyTitle": "No players match", "emptyBody": "Try a shorter name, or clear the filters to see all 501 players.", "clear": "Clear filters", "notQualified": "—", "cols": {"player": "Player", "team": "Team", "pos": "Pos", "g": "G", "mp": "MP", "pts": "PTS", "reb": "REB", "ast": "AST", "stl": "STL", "blk": "BLK", "tov": "TOV", "fgPct": "FG%", "fg3Pct": "3P%", "ts": "TS%", "efg": "eFG%", "usg": "USG%", "astPct": "AST%", "trbPct": "TRB%", "tovPct": "TOV%", "per": "PER", "ws": "WS", "ws48": "WS/48", "obpm": "OBPM", "dbpm": "DBPM", "bpm": "BPM", "vorp": "VORP", "rank": "Rank", "score": "MVP"}}};</script>
     <script src="assets/main.js" defer></script>
     <script src="assets/players.js" defer></script>
   </body>
