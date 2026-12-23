@@ -25,8 +25,8 @@
     <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Method", "description": "The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.", "inLanguage": "en-US"}</script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/public-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/tokens.css">
     <link rel="stylesheet" href="assets/site.css">
     <script>(function(){try{var t=localStorage.getItem('as-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>
@@ -59,12 +59,12 @@
 
       <div class="section">
         <div class="prose">
-        <pre class="formula" aria-label="MVP score formula"><span class="op">MVP Score</span> = 100 × (
+        <pre class="formula" aria-label="MVP score formula"><span class="op">MVP score</span> = 100 × (
   <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense
   + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success
 ) × √(Games ÷ Team games)</pre>
         <h2>The formula</h2>
-        <p>MVP Score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100.</p>
+        <p>MVP score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100.</p>
         <h2>Scoring</h2>
         <p>Points per game multiplied by true shooting, divided by the league average of .574. Volume counts, and efficient volume counts more.</p>
         <h2>Creation</h2>

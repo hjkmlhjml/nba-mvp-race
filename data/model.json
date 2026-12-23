@@ -17,7 +17,7 @@
   "qualifiedCount": 195
  },
  "model": {
-  "name": "MVP Score",
+  "name": "MVP score",
   "weights": {
    "scoring": 0.3,
    "creation": 0.16,

@@ -4,12 +4,12 @@ This site is self-contained: no stock photos, no third-party scripts, no hotlink
 
 ## Data
 
-- **Basketball-Reference** 2026-27 NBA per-game, advanced, and standings tables, retrieved December 23, 2026. The site stores a snapshot in `data/raw/` and the parsed results in `data/players.json`. Basketball-Reference is the source of the numbers; the MVP Score is this site's own model.
+- **Basketball-Reference** 2026-27 NBA per-game, advanced, and standings tables, retrieved December 23, 2026. The site stores a snapshot in `data/raw/` and the parsed results in `data/players.json`. Basketball-Reference is the source of the numbers; the MVP score is this site's own model.
 - League-average true shooting (.574) is taken from Basketball-Reference's own league-average row.
 
 ## Fonts
 
-- **IBM Plex Sans** (weights 400, 500) and **IBM Plex Mono** (weight 400), SIL Open Font License 1.1. Self-hosted in `assets/fonts/` (latin subsets from Fontsource, <https://fontsource.org/fonts/ibm-plex-sans>). License text: `assets/fonts/OFL.txt`.
+- **Public Sans** (weights 400, 500) and **JetBrains Mono** (weight 400), SIL Open Font License 1.1. Self-hosted in `assets/fonts/` (latin subsets from Fontsource, <https://fontsource.org/fonts/public-sans> and <https://fontsource.org/fonts/jetbrains-mono>). License texts: `assets/fonts/OFL-PublicSans.txt` and `assets/fonts/OFL-JetBrainsMono.txt`.
 
 ## Icons
 

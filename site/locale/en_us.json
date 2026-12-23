@@ -42,7 +42,7 @@
     "colTs": "TS%",
     "colBpm": "BPM",
     "colWs48": "WS/48",
-    "colScore": "Score",
+    "colScore": "MVP",
     "allPlayers": "All {count} players",
     "methodLink": "Read the method"
   },
@@ -102,7 +102,7 @@
     "sections": [
       [
         "The formula",
-        "MVP Score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100."
+        "MVP score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100."
       ],
       [
         "Scoring",
@@ -185,7 +185,7 @@
     "cols": {
       "player": "Player",
       "team": "Team",
-      "pos": "Pos",
+      "pos": "POS",
       "g": "G",
       "mp": "MP",
       "pts": "PTS",

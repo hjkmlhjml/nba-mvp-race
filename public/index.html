@@ -25,8 +25,8 @@
     <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The 2026-27 NBA MVP race, scored", "description": "Every 2026-27 NBA player, one formula, and a ranked MVP race built from the advanced box score.", "inLanguage": "en-US", "about": {"@type": "SportsEvent", "name": "2026-27 NBA Most Valuable Player race"}, "url": "https://hjkmlhjml.github.io/nba-mvp-race/"}</script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/public-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/tokens.css">
     <link rel="stylesheet" href="assets/site.css">
     <script>(function(){try{var t=localStorage.getItem('as-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>
@@ -95,7 +95,7 @@
                 <th scope="col" class="is-num">TS%</th>
                 <th scope="col" class="is-num">BPM</th>
                 <th scope="col" class="is-num">WS/48</th>
-                <th scope="col">Score</th>
+                <th scope="col">MVP</th>
               </tr>
             </thead>
             <tbody>
@@ -246,7 +246,7 @@
           <h2 id="formula-title">How the score works</h2>
           <p>Six weighted percentiles, multiplied by availability. Each input is a percentile rank among qualified players, so a 90 puts a player in the top ten percent of the board.</p>
         </div>
-        <pre class="formula" aria-label="MVP score formula"><span class="op">MVP Score</span> = 100 × (
+        <pre class="formula" aria-label="MVP score formula"><span class="op">MVP score</span> = 100 × (
   <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense
   + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success
 ) × √(Games ÷ Team games)</pre>

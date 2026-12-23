@@ -17,7 +17,7 @@ python3 -m http.server 8766 --directory public
 ## The formula
 
 ```
-MVP Score = 100 x (0.30*Scoring + 0.16*Creation + 0.16*Defense + 0.08*Rebounding + 0.20*Impact + 0.10*Team success) x sqrt(Games / Team games)
+MVP score = 100 x (0.30*Scoring + 0.16*Creation + 0.16*Defense + 0.08*Rebounding + 0.20*Impact + 0.10*Team success) x sqrt(Games / Team games)
 ```
 
 Every input is a percentile rank (0..1) among qualified players (at least 20 games and 20 minutes per game; 195 of 501 players qualify). The model is built from advanced stats:

@@ -112,8 +112,8 @@ class Site:
             tags.append(f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>')
         tags += [
             f'<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">',
-            f'<link rel="preload" href="{root}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
-            f'<link rel="preload" href="{root}assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>',
+            f'<link rel="preload" href="{root}assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
+            f'<link rel="preload" href="{root}assets/fonts/public-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>',
             f'<link rel="stylesheet" href="{root}assets/tokens.css">',
             f'<link rel="stylesheet" href="{root}assets/site.css">',
         ]
@@ -235,7 +235,7 @@ class Site:
             )
 
         formula_line = (
-            '<span class="op">MVP Score</span> = 100 × (\n'
+            '<span class="op">MVP score</span> = 100 × (\n'
             f'  <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense\n'
             f'  + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success\n'
             ') × √(Games ÷ Team games)'
@@ -480,7 +480,7 @@ class Site:
             f"        <h2>{esc(title)}</h2>\n        <p>{esc(text)}</p>" for title, text in L["sections"]
         )
         formula_line = (
-            '<span class="op">MVP Score</span> = 100 × (\n'
+            '<span class="op">MVP score</span> = 100 × (\n'
             f'  <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense\n'
             f'  + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success\n'
             ') × √(Games ÷ Team games)'

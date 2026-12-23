@@ -66,7 +66,7 @@ const home = await page.evaluate(() => {
 });
 log("home h1 count is 1", home.h1 === 1, String(home.h1));
 log("home no horizontal overflow @1280", home.sw <= home.cw, `${home.sw}/${home.cw}`);
-log("body font is IBM Plex Sans", /IBM Plex Sans/.test(home.font), home.font);
+log("body font is Public Sans", /Public Sans/.test(home.font), home.font);
 log("no box-shadow computed on home", home.shadows === 0, `count=${home.shadows}`);
 log("no backdrop-filter computed on home", home.backdrop === 0, `count=${home.backdrop}`);
 log("no capsule radii on controls", home.capsule === 0, `count=${home.capsule}`);

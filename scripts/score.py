@@ -4,7 +4,7 @@
 The model is small and transparent, and it is built from the advanced
 box-score line:
 
-    MVP Score = 100 x (0.30*Scoring + 0.16*Creation + 0.16*Defense
+    MVP score = 100 x (0.30*Scoring + 0.16*Creation + 0.16*Defense
                        + 0.08*Rebounding + 0.20*Impact + 0.10*Team success)
                 x sqrt(Games / Team games)
 
@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
 MODEL = {
-    "name": "MVP Score",
+    "name": "MVP score",
     "weights": {
         "scoring": 0.30,
         "creation": 0.16,
