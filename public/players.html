@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>All players | MVP race</title>
+    <meta name="description" content="Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.">
+    <meta name="robots" content="index,follow">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://hjkmlhjml.github.io/nba-mvp-race/players.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MVP race">
+    <meta property="og:title" content="All players | MVP race">
+    <meta property="og:description" content="Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.">
+    <meta property="og:url" content="https://hjkmlhjml.github.io/nba-mvp-race/players.html">
+    <meta property="og:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The 2026-27 NBA MVP race, scored.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="All players | MVP race">
+    <meta name="twitter:description" content="Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.">
+    <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "2026-27 NBA player stats and MVP score", "description": "Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.", "inLanguage": "en-US", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hjkmlhjml.github.io/nba-mvp-race/data/players.json"}}</script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/tokens.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script>(function(){try{var t=localStorage.getItem('as-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href="index.html">
+          <span class="brand__name">MVP race</span>
+          <span class="brand__meta">2026-27 NBA · through Dec 23</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">The board</a>
+          <a href="players.html" aria-current="page">All players</a>
+          <a href="method.html">Method</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-11.4 12.8l.7 -.7m12.1 .7l-.7 -.7"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+        </button>
+      </div>
+    </header>
+  <main id="main">
+    <div class="shell">
+      <header class="page-head">
+        <h1>All players</h1>
+        <p class="lede">Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.</p>
+      </header>
+
+      <form class="toolbar" id="players-filters" role="search" novalidate>
+        <div class="field">
+          <label for="player-search">Search players</label>
+          <input id="player-search" name="q" type="search" placeholder="Name or team" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="player-team">Team</label>
+          <select id="player-team" name="team">
+            <option value="">All teams</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="player-pos">Position</label>
+          <select id="player-pos" name="pos">
+            <option value="">All positions</option>
+          </select>
+        </div>
+        <div class="check-field">
+          <input id="player-qualified" name="qualified" type="checkbox">
+          <label for="player-qualified">MVP-qualified only (195)</label>
+        </div>
+      </form>
+
+      <p class="list-status" id="players-status" role="status" aria-live="polite" hidden></p>
+
+      <div id="players-region" aria-busy="true">
+        <div id="players-skeleton" role="status" aria-label="Loading player stats">
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+            <div class="skeleton-row" aria-hidden="true">
+              <div class="skeleton-block skeleton-block--name"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--num"></div>
+              <div class="skeleton-block skeleton-block--wide"></div>
+            </div>
+        </div>
+        <div class="table-wrap" id="players-table-wrap" tabindex="0" role="region" aria-label="2026-27 NBA player stats and MVP score" hidden>
+          <table class="data">
+            <caption>2026-27 NBA player stats and MVP score</caption>
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" class="sort-btn" data-sort="player">Player</button></th>
+                <th scope="col"><button type="button" class="sort-btn" data-sort="team">Team</button></th>
+                <th scope="col"><button type="button" class="sort-btn" data-sort="pos">Pos</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="g">G</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="mp">MP</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="pts">PTS</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="reb">REB</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="ast">AST</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="stl">STL</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="blk">BLK</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="tov">TOV</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="ts">TS%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="usg">USG%</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="bpm">BPM</button></th>
+                <th scope="col" class="is-num"><button type="button" class="sort-btn" data-sort="rank">Rank</button></th>
+                <th scope="col" class="is-num" aria-sort="descending"><button type="button" class="sort-btn" data-sort="score">MVP</button></th>
+              </tr>
+            </thead>
+            <tbody id="players-body"></tbody>
+          </table>
+        </div>
+        <div id="players-state" hidden></div>
+        <div class="pager" id="players-pager" hidden>
+          <button type="button" class="button button--secondary button--sm" id="page-prev">Previous</button>
+          <span class="pager__label" id="page-label"></span>
+          <button type="button" class="button button--secondary button--sm" id="page-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </main>
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <p>A statistical model of the 2026-27 MVP race, built on Basketball-Reference data. Stats through December 23, 2026. <span aria-hidden="true">&middot;</span> <span data-year></span></p>
+        <nav aria-label="Footer">
+          <a href="players.html">All players</a>
+          <a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Data source</a>
+          <a href="assets/CREDITS.md">Credits</a>
+        </nav>
+      </div>
+    </footer>
+    <script>window.__I18N={"ui": {"themeToDark": "Switch to dark theme", "themeToLight": "Switch to light theme"}, "players": {"title": "All players", "lede": "Every player who has logged a minute in the 2026-27 regular season. Sort by any column, filter by team or position, and open a row for the full breakdown.", "searchLabel": "Search players", "searchPlaceholder": "Name or team", "teamLabel": "Team", "teamAll": "All teams", "posLabel": "Position", "posAll": "All positions", "qualifiedLabel": "MVP-qualified only ({count})", "caption": "2026-27 NBA player stats and MVP score", "showing": "Showing", "to": "to", "of": "of", "playersWord": "players", "sortedBy": "Sorted by {column}, {direction}", "ascending": "ascending", "descending": "descending", "prev": "Previous", "next": "Next", "page": "Page {page} of {pages}", "loading": "Loading player stats", "errorTitle": "Player stats could not load", "errorBody": "The player data file did not arrive. Check your connection, then try again.", "retry": "Try again", "emptyTitle": "No players match", "emptyBody": "Try a shorter name, or clear the filters to see all 501 players.", "clear": "Clear filters", "notQualified": "—", "cols": {"player": "Player", "team": "Team", "pos": "Pos", "g": "G", "mp": "MP", "pts": "PTS", "reb": "REB", "ast": "AST", "stl": "STL", "blk": "BLK", "tov": "TOV", "ts": "TS%", "usg": "USG%", "bpm": "BPM", "rank": "Rank", "score": "MVP"}}};</script>
+    <script src="assets/main.js" defer></script>
+    <script src="assets/players.js" defer></script>
+  </body>
+</html>

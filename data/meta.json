@@ -1,0 +1,16 @@
+{
+ "season": "2026-27",
+ "seasonType": "Regular season",
+ "source": "Basketball-Reference",
+ "sourceUrls": {
+  "per_game": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
+  "advanced": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
+  "standings": "https://www.basketball-reference.com/leagues/NBA_2027_standings.html"
+ },
+ "retrieved": "2026-12-23",
+ "leagueTsPct": 0.574,
+ "leagueUsgPct": 19.9,
+ "leagueAstPct": 16.7,
+ "playerCount": 501,
+ "teamCount": 30
+}

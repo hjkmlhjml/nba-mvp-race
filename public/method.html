@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Method | MVP race</title>
+    <meta name="description" content="The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
+    <meta name="robots" content="index,follow">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://hjkmlhjml.github.io/nba-mvp-race/method.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MVP race">
+    <meta property="og:title" content="Method | MVP race">
+    <meta property="og:description" content="The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
+    <meta property="og:url" content="https://hjkmlhjml.github.io/nba-mvp-race/method.html">
+    <meta property="og:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The 2026-27 NBA MVP race, scored.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Method | MVP race">
+    <meta name="twitter:description" content="The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
+    <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Method", "description": "The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.", "inLanguage": "en-US"}</script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/tokens.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script>(function(){try{var t=localStorage.getItem('as-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href="index.html">
+          <span class="brand__name">MVP race</span>
+          <span class="brand__meta">2026-27 NBA · through Dec 23</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">The board</a>
+          <a href="players.html">All players</a>
+          <a href="method.html" aria-current="page">Method</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-11.4 12.8l.7 -.7m12.1 .7l-.7 -.7"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+        </button>
+      </div>
+    </header>
+  <main id="main">
+    <div class="shell">
+      <header class="page-head">
+        <h1>Method</h1>
+        <p class="lede">The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.</p>
+      </header>
+
+      <div class="section">
+        <div class="prose">
+        <pre class="formula" aria-label="MVP score formula"><span class="op">MVP Score</span> = 100 × (
+  <span class="w">0.34</span>·Scoring + <span class="w">0.20</span>·Creation + <span class="w">0.16</span>·Defense
+  + <span class="w">0.10</span>·Rebounding + <span class="w">0.20</span>·Team success
+) × √(Games ÷ Team games)</pre>
+        <h2>The formula</h2>
+        <p>MVP Score = 100 × (0.34·Scoring + 0.20·Creation + 0.16·Defense + 0.10·Rebounding + 0.20·Team success) × √(Games ÷ Team games). The weights add up to 1.00, so a player at the 100th percentile on every input would score 100.</p>
+        <h2>Scoring</h2>
+        <p>Points per game times true shooting divided by the league average (.574). This rewards a high-scoring season only to the extent it is also efficient. Volume counts, and efficient volume counts more.</p>
+        <h2>Creation</h2>
+        <p>70 percent percentile of assists per game, 30 percent percentile of assist-to-turnover ratio. A guard with 9 assists and a 3-to-1 ratio scores higher than a big with 3 assists, which is the intent.</p>
+        <h2>Defense</h2>
+        <p>60 percent percentile of defensive box plus-minus from Basketball-Reference, 40 percent percentile of steals plus blocks per game. Box-score defense is an estimate; it misses matchup difficulty and team scheme.</p>
+        <h2>Rebounding</h2>
+        <p>Percentile of total rebounds per game. It is a 10 percent weight because rebounding correlates with position more than with winning.</p>
+        <h2>Team success</h2>
+        <p>Percentile of the player&#x27;s team win percentage. Voters have always rewarded winning; the 20 percent weight keeps team record from carrying a player alone.</p>
+        <h2>Availability</h2>
+        <p>Square root of games played divided by the team&#x27;s games. The square root matters: missing 5 of 29 games cuts a score by about 9 percent, not 17, because MVP seasons tolerate some missed time.</p>
+        <h2>Who qualifies</h2>
+        <p>At least 20 games and 20 minutes per game. That excludes small samples such as Anthony Edwards (4 games) and keeps 195 of 501 players on the board.</p>
+        <h2>What it does not measure</h2>
+        <p>Clutch performance, playoff results, defensive matchups, lineup context, and injury timing. It is a box-score model built to be read and checked, not a prediction of the award.</p>
+        </div>
+
+        <div class="note" style="margin-top: var(--space-7)">
+          <p><strong>Worked example: Giannis Antetokounmpo</strong></p>
+          <p>Through December 23, 2026: 27.4 points, 12.7 rebounds, 5.3 assists, 0.629 true shooting in 27 of 29 games for a 20-9 team.</p>
+          <p>Weighted total 89.7 × availability 0.965 = 86.6. <a href="players/antetgi01.html">Back to the board</a></p>
+        </div>
+      </div>
+
+      <div class="section section--last">
+        <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4)">Data and code</h2>
+        <div class="source-note">
+          <p>Stats and standings: Basketball-Reference 2026-27 per-game, advanced, and standings tables, retrieved December 23, 2026. The data snapshot, scoring script, and build script live in the site repository.</p>
+          <p><a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Basketball-Reference 2026-27</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">Credits</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <p>A statistical model of the 2026-27 MVP race, built on Basketball-Reference data. Stats through December 23, 2026. <span aria-hidden="true">&middot;</span> <span data-year></span></p>
+        <nav aria-label="Footer">
+          <a href="players.html">All players</a>
+          <a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Data source</a>
+          <a href="assets/CREDITS.md">Credits</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="assets/main.js" defer></script>
+  </body>
+</html>
