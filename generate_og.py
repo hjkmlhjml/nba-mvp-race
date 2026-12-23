@@ -36,10 +36,10 @@ y += 24
 d.line((pad, y, W - pad, y), fill=LINE, width=2)
 
 y += 36
-d.text((pad, y), "Every player. One formula. Five percentiles and games played.",
+d.text((pad, y), "Every player. One formula. Six percentiles and games played.",
        font=font("IBMPlexSans-Regular.ttf", 28), fill=INK)
 y += 48
-d.text((pad, y), "Scoring  ·  Creation  ·  Defense  ·  Rebounding  ·  Team success  ×  Availability",
+d.text((pad, y), "Scoring · Creation · Defense · Rebounding · Impact · Team success × Availability",
        font=font("IBMPlexMono-Regular.ttf", 20), fill=MUTED)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)

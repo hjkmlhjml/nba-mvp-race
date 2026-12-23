@@ -60,25 +60,27 @@
       <div class="section">
         <div class="prose">
         <pre class="formula" aria-label="MVP score formula"><span class="op">MVP Score</span> = 100 × (
-  <span class="w">0.34</span>·Scoring + <span class="w">0.20</span>·Creation + <span class="w">0.16</span>·Defense
-  + <span class="w">0.10</span>·Rebounding + <span class="w">0.20</span>·Team success
+  <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense
+  + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success
 ) × √(Games ÷ Team games)</pre>
         <h2>The formula</h2>
-        <p>MVP Score = 100 × (0.34·Scoring + 0.20·Creation + 0.16·Defense + 0.10·Rebounding + 0.20·Team success) × √(Games ÷ Team games). The weights add up to 1.00, so a player at the 100th percentile on every input would score 100.</p>
+        <p>MVP Score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100.</p>
         <h2>Scoring</h2>
         <p>Points per game times true shooting divided by the league average (.574). This rewards a high-scoring season only to the extent it is also efficient. Volume counts, and efficient volume counts more.</p>
         <h2>Creation</h2>
-        <p>70 percent percentile of assists per game, 30 percent percentile of assist-to-turnover ratio. A guard with 9 assists and a 3-to-1 ratio scores higher than a big with 3 assists, which is the intent.</p>
+        <p>60 percent percentile of assist percentage (AST%), 40 percent percentile of assist-to-turnover ratio. Assist percentage credits a passer for the share of teammate baskets he creates while on the floor, so it does not punish a low-volume scorer or reward a ball-dominant big.</p>
         <h2>Defense</h2>
-        <p>60 percent percentile of defensive box plus-minus from Basketball-Reference, 40 percent percentile of steals plus blocks per game. Box-score defense is an estimate; it misses matchup difficulty and team scheme.</p>
+        <p>50 percent percentile of defensive box plus-minus (DBPM), 30 percent steal percentage (STL%), 20 percent block percentage (BLK%). The rate stats adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still an estimate; it misses matchup difficulty and scheme.</p>
         <h2>Rebounding</h2>
-        <p>Percentile of total rebounds per game. It is a 10 percent weight because rebounding correlates with position more than with winning.</p>
-        <h2>Advanced stats on the site</h2>
-        <p>Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The top-10 board and the all-players table carry the same advanced columns, and every column sorts.</p>
+        <p>Percentile of total rebound percentage (TRB%), the share of available rebounds grabbed while on the floor. The 8 percent weight reflects that rebounding tracks position more than winning.</p>
+        <h2>Impact</h2>
+        <p>40 percent percentile of box plus-minus (BPM), 30 percent win shares per 48 minutes (WS/48), 30 percent PER. Three public summary metrics blended so one formula&#x27;s quirk does not decide the category. At 20 percent this is the second-heaviest weight.</p>
         <h2>Team success</h2>
-        <p>Percentile of the player&#x27;s team win percentage. Voters have always rewarded winning; the 20 percent weight keeps team record from carrying a player alone.</p>
+        <p>Percentile of the player&#x27;s team win percentage. Voters have always rewarded winning; the 10 percent weight keeps team record as a tiebreaker rather than the whole argument.</p>
         <h2>Availability</h2>
         <p>Square root of games played divided by the team&#x27;s games. The square root matters: missing 5 of 29 games cuts a score by about 9 percent, not 17, because MVP seasons tolerate some missed time.</p>
+        <h2>Advanced stats on the site</h2>
+        <p>Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM; the rest sit beside them as context. The top-10 board and the all-players table carry the same columns, and every column sorts.</p>
         <h2>Who qualifies</h2>
         <p>At least 20 games and 20 minutes per game. That excludes small samples such as Anthony Edwards (4 games) and keeps 195 of 501 players on the board.</p>
         <h2>What it does not measure</h2>
@@ -86,9 +88,9 @@
         </div>
 
         <div class="note" style="margin-top: var(--space-7)">
-          <p><strong>Worked example: Giannis Antetokounmpo</strong></p>
-          <p>Through December 23, 2026: 27.4 points, 12.7 rebounds, 5.3 assists, 0.629 true shooting in 27 of 29 games for a 20-9 team.</p>
-          <p>Weighted total 89.7 × availability 0.965 = 86.6. <a href="players/antetgi01.html">Back to the board</a></p>
+          <p><strong>Worked example: Cooper Flagg</strong></p>
+          <p>Through December 23, 2026: 26.6 points, 6.8 rebounds, 7.7 assists, 0.605 true shooting in 26 of 27 games for a 16-11 team.</p>
+          <p>Weighted total 89.3 × availability 0.981 = 87.7. <a href="players/flaggco01.html">Back to the board</a></p>
         </div>
       </div>
 

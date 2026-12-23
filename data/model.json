@@ -19,15 +19,46 @@
  "model": {
   "name": "MVP Score",
   "weights": {
-   "scoring": 0.34,
-   "creation": 0.2,
+   "scoring": 0.3,
+   "creation": 0.16,
    "defense": 0.16,
-   "rebounding": 0.1,
-   "team": 0.2
+   "rebounding": 0.08,
+   "impact": 0.2,
+   "team": 0.1
   },
   "minGames": 20,
   "minMpg": 20,
   "availabilityExponent": 0.5,
-  "scale": 100
+  "scale": 100,
+  "inputs": {
+   "scoring": [
+    "PTS",
+    "TS%"
+   ],
+   "creation": [
+    "AST%",
+    "AST/TOV"
+   ],
+   "defense": [
+    "DBPM",
+    "STL%",
+    "BLK%"
+   ],
+   "rebounding": [
+    "TRB%"
+   ],
+   "impact": [
+    "BPM",
+    "WS/48",
+    "PER"
+   ],
+   "team": [
+    "team win%"
+   ],
+   "availability": [
+    "games",
+    "team games"
+   ]
+  }
  }
 }

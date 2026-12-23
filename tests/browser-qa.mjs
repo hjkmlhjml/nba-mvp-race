@@ -70,7 +70,7 @@ log("body font is IBM Plex Sans", /IBM Plex Sans/.test(home.font), home.font);
 log("no box-shadow computed on home", home.shadows === 0, `count=${home.shadows}`);
 log("no backdrop-filter computed on home", home.backdrop === 0, `count=${home.backdrop}`);
 log("no capsule radii on controls", home.capsule === 0, `count=${home.capsule}`);
-log("leader card shows #1 Giannis 86.6", home.leader === "Giannis Antetokounmpo" && home.score === "86.6", `${home.leader} ${home.score}`);
+log("leader card shows #1 Cooper Flagg 87.7", home.leader === "Cooper Flagg" && home.score === "87.7", `${home.leader} ${home.score}`);
 log("board has 10 rows and starts with the leader", home.boardRows === 10 && home.firstRow === home.leader, `${home.boardRows} rows, first=${home.firstRow}, last=${home.lastRow}`);
 const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".board thead th")].map((th) => th.textContent.trim()));
 log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].every((h) => boardHeads.includes(h)), boardHeads.join(" | "));
@@ -118,7 +118,7 @@ const firstPage = await page.evaluate(() => ({
   sortAttr: document.querySelector('th[aria-sort="descending"]')?.textContent.trim(),
 }));
 log("players renders 50 rows, 501 total, page 1 of 11", firstPage.rows === 50 && /501/.test(firstPage.status) && firstPage.pageLabel === "Page 1 of 11" && firstPage.prevDisabled && !firstPage.nextDisabled, JSON.stringify(firstPage));
-log("default sort is MVP score descending", firstPage.first === "Giannis Antetokounmpo" && /MVP/.test(firstPage.sortAttr || ""), `${firstPage.first} / ${firstPage.sortAttr}`);
+log("default sort is MVP score descending", firstPage.first === "Cooper Flagg" && /MVP/.test(firstPage.sortAttr || ""), `${firstPage.first} / ${firstPage.sortAttr}`);
 const explorerHeads = await page.evaluate(() => [...document.querySelectorAll(".explorer thead th")].map((th) => th.textContent.trim()));
 log("explorer exposes advanced columns (PER, WS/48, OBPM, DBPM, VORP, eFG%, AST%)", ["PER", "WS/48", "OBPM", "DBPM", "VORP", "eFG%", "AST%", "TRB%", "TOV%"].every((h) => explorerHeads.includes(h)), `${explorerHeads.length} columns: ${explorerHeads.join(" | ")}`);
 const stickyColumn = await page.evaluate(() => getComputedStyle(document.querySelector(".explorer tbody td:first-child")).position);
@@ -254,18 +254,18 @@ const playerInfo = await page.evaluate(() => ({
   pcts: [...document.querySelectorAll(".breakdown tbody .percent-bar span")].map((s) => s.style.width),
   nextLink: document.querySelector(".neighbours a:last-child")?.getAttribute("href"),
 }));
-log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo" && playerInfo.score === "86.6" && /#1 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
+log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo" && playerInfo.score === "86.5" && /#3 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
 const facts = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".facts div")].map((d) => [d.querySelector("dt").textContent.trim(), d.querySelector("dd").textContent.trim()])));
 const blockTitles = await page.evaluate(() => [...document.querySelectorAll(".block-title")].map((e) => e.textContent.trim()));
 log("player page shows per-game and advanced stats grids", ["Per game", "Advanced"].every((t) => blockTitles.includes(t)) && facts["PER"] === "29.4" && facts["VORP"] === "2.3" && facts["OBPM"] === "6.3" && facts["DBPM"] === "2.3" && facts["eFG%"] === "61.3" && facts["WS/48"] === "0.231", JSON.stringify({ titles: blockTitles, PER: facts["PER"], VORP: facts["VORP"], eFG: facts["eFG%"], WS48: facts["WS/48"] }));
-log("breakdown has 5 components, 3 totals, bars", playerInfo.rows === 5 && playerInfo.foot.length === 3 && playerInfo.pcts.length === 5 && playerInfo.pcts.every((w) => parseFloat(w) > 0), `${playerInfo.rows} rows, ${playerInfo.pcts.join(",")}`);
-log("worked total matches score: 89.7 x 0.965", /89\.7/.test(playerInfo.foot[0]) && /0\.965/.test(playerInfo.foot[1]) && /86\.6/.test(playerInfo.foot[2]), playerInfo.foot.join(" | "));
+log("breakdown has 6 components, 3 totals, bars", playerInfo.rows === 6 && playerInfo.foot.length === 3 && playerInfo.pcts.length === 6 && playerInfo.pcts.every((w) => parseFloat(w) > 0), `${playerInfo.rows} rows, ${playerInfo.pcts.join(",")}`);
+log("worked total matches score: 89.7 x 0.965 = 86.5", /89\.7/.test(playerInfo.foot[0]) && /0\.965/.test(playerInfo.foot[1]) && /86\.5/.test(playerInfo.foot[2]), playerInfo.foot.join(" | "));
 
 await Promise.all([
   page.waitForNavigation({ waitUntil: "networkidle0" }),
   page.click(".neighbours a:last-child"),
 ]);
-log("next-on-board link opens Cooper Flagg", (await page.evaluate(() => document.querySelector("h1").textContent.trim())) === "Cooper Flagg", page.url());
+log("next-on-board link opens Victor Wembanyama", (await page.evaluate(() => document.querySelector("h1").textContent.trim())) === "Victor Wembanyama", page.url());
 
 await page.goto(`${BASE}/players/edwaran01.html`, { waitUntil: "networkidle0" });
 const unqualified = await page.evaluate(() => ({
@@ -285,7 +285,7 @@ const methodInfo = await page.evaluate(() => ({
   h2: [...document.querySelectorAll(".prose h2")].length,
   links: [...document.querySelectorAll(".note a")].map((a) => a.getAttribute("href")),
 }));
-log("method page: one h1, 10 sections, worked example links to #1", methodInfo.h1 === 1 && methodInfo.h2 === 10 && methodInfo.links.includes("players/antetgi01.html"), JSON.stringify(methodInfo));
+log("method page: one h1, 11 sections, worked example links to #1", methodInfo.h1 === 1 && methodInfo.h2 === 11 && methodInfo.links.includes("players/flaggco01.html"), JSON.stringify(methodInfo));
 
 // ---------- 320px ----------
 await page.setViewport({ width: 320, height: 720, isMobile: true, hasTouch: true });

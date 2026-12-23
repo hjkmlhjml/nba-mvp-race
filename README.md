@@ -17,15 +17,16 @@ python3 -m http.server 8766 --directory public
 ## The formula
 
 ```
-MVP Score = 100 x (0.34*Scoring + 0.20*Creation + 0.16*Defense + 0.10*Rebounding + 0.20*Team success) x sqrt(Games / Team games)
+MVP Score = 100 x (0.30*Scoring + 0.16*Creation + 0.16*Defense + 0.08*Rebounding + 0.20*Impact + 0.10*Team success) x sqrt(Games / Team games)
 ```
 
-Every input is a percentile rank (0..1) among qualified players (at least 20 games and 20 minutes per game; 195 of 501 players qualify):
+Every input is a percentile rank (0..1) among qualified players (at least 20 games and 20 minutes per game; 195 of 501 players qualify). The model is built from advanced stats:
 
 - **Scoring**: percentile of `PTS x (TS% / league TS%)`, league TS% = .574.
-- **Creation**: 0.7 x percentile(AST) + 0.3 x percentile(AST/TOV).
-- **Defense**: 0.6 x percentile(DBPM) + 0.4 x percentile(steals + blocks).
-- **Rebounding**: percentile(REB).
+- **Creation**: 0.6 x percentile(AST%) + 0.4 x percentile(AST/TOV).
+- **Defense**: 0.5 x percentile(DBPM) + 0.3 x percentile(STL%) + 0.2 x percentile(BLK%).
+- **Rebounding**: percentile(TRB%).
+- **Impact**: 0.4 x percentile(BPM) + 0.3 x percentile(WS/48) + 0.3 x percentile(PER).
 - **Team success**: percentile(team win percentage).
 - **Availability**: square root of games played divided by team games, multiplied onto the weighted total.
 

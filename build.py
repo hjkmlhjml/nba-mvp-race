@@ -236,8 +236,8 @@ class Site:
 
         formula_line = (
             '<span class="op">MVP Score</span> = 100 × (\n'
-            f'  <span class="w">0.34</span>·Scoring + <span class="w">0.20</span>·Creation + <span class="w">0.16</span>·Defense\n'
-            f'  + <span class="w">0.10</span>·Rebounding + <span class="w">0.20</span>·Team success\n'
+            f'  <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense\n'
+            f'  + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success\n'
             ') × √(Games ÷ Team games)'
         )
 
@@ -481,8 +481,8 @@ class Site:
         )
         formula_line = (
             '<span class="op">MVP Score</span> = 100 × (\n'
-            f'  <span class="w">0.34</span>·Scoring + <span class="w">0.20</span>·Creation + <span class="w">0.16</span>·Defense\n'
-            f'  + <span class="w">0.10</span>·Rebounding + <span class="w">0.20</span>·Team success\n'
+            f'  <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense\n'
+            f'  + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success\n'
             ') × √(Games ÷ Team games)'
         )
         body = f"""  <main id="main">
@@ -548,9 +548,10 @@ class Site:
 
                 comps = [
                     comp_row(L["rowScoring"], L["inputScoring"].format(pts=f1(p["pts"]), ts=f"{p['ts']:.3f}", leagueTs=f"{self.league_ts:.3f}"), c["scoring"]["pct"], c["scoring"]["weight"], c["scoring"]["weight"] * c["scoring"]["pct"] * 100),
-                    comp_row(L["rowCreation"], L["inputCreation"].format(ast=f1(p["ast"]), astTo=f2(p["astTo"])), c["creation"]["pct"], c["creation"]["weight"], c["creation"]["weight"] * c["creation"]["pct"] * 100),
-                    comp_row(L["rowDefense"], L["inputDefense"].format(dbpm=f1(p["dbpm"]), stocks=f1(p["stocks"])), c["defense"]["pct"], c["defense"]["weight"], c["defense"]["weight"] * c["defense"]["pct"] * 100),
-                    comp_row(L["rowRebounding"], L["inputRebounding"].format(reb=f1(p["reb"])), c["rebounding"]["pct"], c["rebounding"]["weight"], c["rebounding"]["weight"] * c["rebounding"]["pct"] * 100),
+                    comp_row(L["rowCreation"], L["inputCreation"].format(astPct=f1(p["astPct"]), astTo=f2(p["astTo"])), c["creation"]["pct"], c["creation"]["weight"], c["creation"]["weight"] * c["creation"]["pct"] * 100),
+                    comp_row(L["rowDefense"], L["inputDefense"].format(dbpm=f1(p["dbpm"]), stlPct=f1(p["stlPct"]), blkPct=f1(p["blkPct"])), c["defense"]["pct"], c["defense"]["weight"], c["defense"]["weight"] * c["defense"]["pct"] * 100),
+                    comp_row(L["rowRebounding"], L["inputRebounding"].format(trbPct=f1(p["trbPct"])), c["rebounding"]["pct"], c["rebounding"]["weight"], c["rebounding"]["weight"] * c["rebounding"]["pct"] * 100),
+                    comp_row(L["rowImpact"], L["inputImpact"].format(bpm=f1(p["bpm"]), ws48=f"{p['ws48']:.3f}", per=f1(p["per"])), c["impact"]["pct"], c["impact"]["weight"], c["impact"]["weight"] * c["impact"]["pct"] * 100),
                     comp_row(L["rowTeam"], L["inputTeam"].format(wins=p["teamW"], losses=p["teamL"], winPct=f"{p['teamWinPct']:.3f}"), c["team"]["pct"], c["team"]["weight"], c["team"]["weight"] * c["team"]["pct"] * 100),
                 ]
                 breakdown = f"""        <div>
