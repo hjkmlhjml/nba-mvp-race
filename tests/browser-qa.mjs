@@ -76,6 +76,13 @@ const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".boa
 log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].every((h) => boardHeads.includes(h)), boardHeads.join(" | "));
 const homeAdvancedNote = await page.evaluate(() => document.body.textContent.includes("Advanced stats in the tables"));
 log("home formula section carries the advanced stats note", homeAdvancedNote, String(homeAdvancedNote));
+const caps = await page.evaluate(() => ({
+  kicker: getComputedStyle(document.querySelector(".kicker")).textTransform,
+  h1: getComputedStyle(document.querySelector("h1")).textTransform,
+  button: getComputedStyle(document.querySelector(".button")).textTransform,
+  nav: getComputedStyle(document.querySelector(".site-nav a")).textTransform,
+}));
+log("capitalization system: mono labels uppercase, headings/buttons/nav sentence case", caps.kicker === "uppercase" && caps.h1 === "none" && caps.button === "none" && caps.nav === "none", JSON.stringify(caps));
 
 // ---------- theme toggle by keyboard ----------
 await page.focus("[data-theme-toggle]");
@@ -123,6 +130,8 @@ const explorerHeads = await page.evaluate(() => [...document.querySelectorAll(".
 log("explorer exposes advanced columns (PER, WS/48, OBPM, DBPM, VORP, eFG%, AST%)", ["PER", "WS/48", "OBPM", "DBPM", "VORP", "eFG%", "AST%", "TRB%", "TOV%"].every((h) => explorerHeads.includes(h)), `${explorerHeads.length} columns: ${explorerHeads.join(" | ")}`);
 const stickyColumn = await page.evaluate(() => getComputedStyle(document.querySelector(".explorer tbody td:first-child")).position);
 log("player column is pinned while advanced columns scroll", stickyColumn === "sticky", stickyColumn);
+const headerCaps = await page.evaluate(() => getComputedStyle(document.querySelector(".explorer .sort-btn")).textTransform);
+log("explorer column headers are uppercase", headerCaps === "uppercase", headerCaps);
 
 await page.click("#page-next");
 await wait(150);
