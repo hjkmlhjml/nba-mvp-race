@@ -89,7 +89,7 @@
       ]
     ],
     "availabilityTitle": "Availability",
-    "availabilityText": "Square root of games played divided by team games. Miss a few games and your score dips; miss a chunk of the season and it really hurts.",
+    "availabilityText": "Square root of games played divided by team games. Miss a few games and your score dips: miss a chunk of the season and it really hurts.",
     "eligibilityTitle": "Who qualifies",
     "eligibilityText": "Players need at least {minGames} games and {minMpg} minutes a game to make the board. That leaves {qualified} of {total} this season. Everyone else still has a page with their stats.",
     "advancedTitle": "Advanced stats in the tables",
@@ -114,7 +114,7 @@
       ],
       [
         "Defense",
-        "Defensive box plus-minus is half the score; steal percentage and block percentage split the rest. The rates adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still a rough estimate: it cannot see who a player guards or how his team schemes."
+        "Defensive box plus-minus is half the score: steal percentage and block percentage split the rest. The rates adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still a rough estimate: it cannot see who a player guards or how his team schemes."
       ],
       [
         "Rebounding",
@@ -134,7 +134,7 @@
       ],
       [
         "Advanced stats on the site",
-        "Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound, and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM; the rest sit alongside for context. The top-10 board and the all-players table carry the same columns, and every column sorts."
+        "Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound, and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM: the rest sit alongside for context. The top-10 board and the all-players table carry the same columns, and every column sorts."
       ],
       [
         "Who qualifies",

@@ -77,8 +77,8 @@ log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].
 const homeAdvancedNote = await page.evaluate(() => document.body.textContent.includes("Advanced stats in the tables"));
 log("home formula section carries the advanced stats note", homeAdvancedNote, String(homeAdvancedNote));
 const headingCaps = await page.evaluate(() => [...document.querySelectorAll("h1, h2")].map((h) => h.textContent.trim()));
-const headingOk = headingCaps.every((h) => h.endsWith(";") && h.slice(0, -1).split(" ").every((w) => !w || /[A-Z0-9]/.test(w[0])));
-log("every heading is Title Case and ends with a semicolon", headingOk, headingCaps.join(" | "));
+const headingOk = headingCaps.every((h) => h.endsWith(":") && h.slice(0, -1).split(" ").every((w) => !w || /[A-Z0-9]/.test(w[0])));
+log("every heading is Title Case and ends with a colon", headingOk, headingCaps.join(" | "));
 const siteTitle = await page.title();
 log("site name is NBA MVP Race Tracker", siteTitle === "NBA MVP Race Tracker", siteTitle);
 const caps = await page.evaluate(() => ({
@@ -268,7 +268,7 @@ const playerInfo = await page.evaluate(() => ({
   pcts: [...document.querySelectorAll(".breakdown tbody .percent-bar span")].map((s) => s.style.width),
   nextLink: document.querySelector(".neighbours a:last-child")?.getAttribute("href"),
 }));
-log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo;" && playerInfo.score === "86.5" && /#3 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
+log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo:" && playerInfo.score === "86.5" && /#3 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
 const facts = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".facts div")].map((d) => [d.querySelector("dt").textContent.trim(), d.querySelector("dd").textContent.trim()])));
 const blockTitles = await page.evaluate(() => [...document.querySelectorAll(".block-title")].map((e) => e.textContent.trim()));
 log("player page shows per-game and advanced stats grids", ["Per game", "Advanced"].every((t) => blockTitles.includes(t)) && facts["PER"] === "29.4" && facts["VORP"] === "2.3" && facts["OBPM"] === "6.3" && facts["DBPM"] === "2.3" && facts["eFG%"] === "61.3" && facts["WS/48"] === "0.231", JSON.stringify({ titles: blockTitles, PER: facts["PER"], VORP: facts["VORP"], eFG: facts["eFG%"], WS48: facts["WS/48"] }));
@@ -279,7 +279,7 @@ await Promise.all([
   page.waitForNavigation({ waitUntil: "networkidle0" }),
   page.click(".neighbours a:last-child"),
 ]);
-log("next-on-board link opens Victor Wembanyama", (await page.evaluate(() => document.querySelector("h1").textContent.trim())) === "Victor Wembanyama;", page.url());
+log("next-on-board link opens Victor Wembanyama", (await page.evaluate(() => document.querySelector("h1").textContent.trim())) === "Victor Wembanyama:", page.url());
 
 await page.goto(`${BASE}/players/edwaran01.html`, { waitUntil: "networkidle0" });
 const unqualified = await page.evaluate(() => ({
@@ -289,7 +289,7 @@ const unqualified = await page.evaluate(() => ({
   score: !!document.querySelector(".player-rank"),
 }));
 const unqualifiedTitle = await page.evaluate(() => [...document.querySelectorAll(".block-title")].map((el) => el.textContent).join(" | "));
-log("non-qualified player page explains why (Anthony Edwards, 4 games)", unqualified.h1 === "Anthony Edwards;" && /Not on the MVP board/.test(unqualifiedTitle) && /4 games/.test(unqualified.note) && !unqualified.breakdown && !unqualified.score, JSON.stringify({ ...unqualified, title: unqualifiedTitle }));
+log("non-qualified player page explains why (Anthony Edwards, 4 games)", unqualified.h1 === "Anthony Edwards:" && /Not on the MVP board/.test(unqualifiedTitle) && /4 games/.test(unqualified.note) && !unqualified.breakdown && !unqualified.score, JSON.stringify({ ...unqualified, title: unqualifiedTitle }));
 
 // ---------- method ----------
 await page.goto(`${BASE}/method.html`, { waitUntil: "networkidle0" });

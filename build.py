@@ -39,8 +39,8 @@ def title_case(text: str) -> str:
 
 
 def heading(text: str) -> str:
-    """Every page heading: Title Case, ending with a semicolon."""
-    return esc(title_case(text)) + ";"
+    """Every page heading: Title Case, ending with a colon."""
+    return esc(title_case(text)) + ":"
 
 
 def f1(value) -> str:

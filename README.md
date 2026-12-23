@@ -20,7 +20,7 @@ python3 -m http.server 8766 --directory public
 MVP score = 100 x (0.30*Scoring + 0.16*Creation + 0.16*Defense + 0.08*Rebounding + 0.20*Impact + 0.10*Team success) x sqrt(Games / Team games)
 ```
 
-Every input is a percentile rank (0..1) among qualified players (at least 20 games and 20 minutes per game; 195 of 501 players qualify). The model is built from advanced stats:
+Every input is a percentile rank (0..1) among qualified players (at least 20 games and 20 minutes per game: 195 of 501 players qualify). The model is built from advanced stats:
 
 - **Scoring**: percentile of `PTS x (TS% / league TS%)`, league TS% = .574.
 - **Creation**: 0.6 x percentile(AST%) + 0.4 x percentile(AST/TOV).
@@ -66,7 +66,7 @@ cd tests && npm install puppeteer-core axe-core
 BASE=http://localhost:8766 CHROME_PATH=/path/to/chrome node browser-qa.mjs
 ```
 
-Last run: static checks pass (7,586 local links across 505 pages, 501 players / 195 qualified with consistent ranks and scores, 19 contrast pairs in both themes, banned-pattern scan clean); browser QA 42/42 with zero serious or critical axe violations across home light/dark, players, player, method and mobile.
+Last run: static checks pass (7,586 local links across 505 pages, 501 players / 195 qualified with consistent ranks and scores, 19 contrast pairs in both themes, banned-pattern scan clean): browser QA 52/52 with zero serious or critical axe violations across home light/dark, players, player, method and mobile.
 
 ## Updating the snapshot
 
