@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The 2026-27 NBA MVP race, scored</title>
-    <meta name="description" content="Every NBA player this season, one transparent formula, and a ranked MVP race board.">
+    <meta name="description" content="Every 2026-27 NBA player, one formula, and a ranked MVP race built from the advanced box score.">
     <meta name="robots" content="index,follow">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MVP race">
     <meta property="og:title" content="The 2026-27 NBA MVP race, scored">
-    <meta property="og:description" content="Every NBA player this season, one transparent formula, and a ranked MVP race board.">
+    <meta property="og:description" content="Every 2026-27 NBA player, one formula, and a ranked MVP race built from the advanced box score.">
     <meta property="og:url" content="https://hjkmlhjml.github.io/nba-mvp-race/index.html">
     <meta property="og:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
     <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
     <meta property="og:image:alt" content="The 2026-27 NBA MVP race, scored.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The 2026-27 NBA MVP race, scored">
-    <meta name="twitter:description" content="Every NBA player this season, one transparent formula, and a ranked MVP race board.">
+    <meta name="twitter:description" content="Every 2026-27 NBA player, one formula, and a ranked MVP race built from the advanced box score.">
     <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The 2026-27 NBA MVP race, scored", "description": "Every NBA player this season, one transparent formula, and a ranked MVP race board.", "inLanguage": "en-US", "about": {"@type": "SportsEvent", "name": "2026-27 NBA Most Valuable Player race"}, "url": "https://hjkmlhjml.github.io/nba-mvp-race/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "The 2026-27 NBA MVP race, scored", "description": "Every 2026-27 NBA player, one formula, and a ranked MVP race built from the advanced box score.", "inLanguage": "en-US", "about": {"@type": "SportsEvent", "name": "2026-27 NBA Most Valuable Player race"}, "url": "https://hjkmlhjml.github.io/nba-mvp-race/"}</script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,7 +56,7 @@
         <div>
           <p class="kicker">2026-27 regular season · through December 23, 2026</p>
           <h1 id="hero-title">The MVP race, scored.</h1>
-          <p class="lede">Every NBA player, one formula. The board weighs scoring, creation, defense, rebounding, team success, and games played, then ranks the 195 players who qualify.</p>
+          <p class="lede">Every NBA player, one formula. The board weighs scoring, creation, defense, rebounding, impact, and team success, then adjusts for games played to rank the 195 players who qualify.</p>
           <div class="hero__actions">
             <a class="button button--primary" href="#board">Jump to the board</a>
             <a class="button button--secondary" href="method.html">How the score works</a>
@@ -78,7 +78,7 @@
         <div class="section__head">
           <p class="kicker">The board</p>
           <h2 id="board-title">Top 10 of the race</h2>
-          <p>Ten names lead through December 23, 2026. Open any player for the component breakdown that produced the score.</p>
+          <p>Ten names lead the race through December 23, 2026. Open any player to see the component breakdown behind the score.</p>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="MVP race standings, top 10">
           <table class="data board">
@@ -244,7 +244,7 @@
         <div class="section__head">
           <p class="kicker">The formula</p>
           <h2 id="formula-title">How the score works</h2>
-          <p>Six weighted percentiles, multiplied by availability. Every input is a percentile rank among qualified players, so 90 means the top ten percent of the board.</p>
+          <p>Six weighted percentiles, multiplied by availability. Each input is a percentile rank among qualified players, so a 90 puts a player in the top ten percent of the board.</p>
         </div>
         <pre class="formula" aria-label="MVP score formula"><span class="op">MVP Score</span> = 100 × (
   <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense
@@ -259,11 +259,11 @@
           <div><dt>Team success <span class="w">0.10</span></dt><dd>The player&#x27;s team win percentage, ranked among the board.</dd></div>
         </dl>
         <dl class="defs" style="margin-top: var(--space-6)">
-          <div><dt>Availability</dt><dd>Square root of games played divided by team games. Missing time lowers the whole score instead of disqualifying a season.</dd></div>
-          <div><dt>Who qualifies</dt><dd>At least 20 games and 20 minutes per game. 195 of 501 players make the board this season; everyone else still appears on the all-players page with their stats.</dd></div>
-          <div><dt>Advanced stats in the tables</dt><dd>The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM directly. Every player page lists those plus eFG%, USG%, TOV%, WS, OBPM, and VORP. The top-10 board carries TS%, BPM and WS/48, and the all-players table sorts on all of them.</dd></div>
+          <div><dt>Availability</dt><dd>Square root of games played divided by team games. Missing time lowers the whole score rather than disqualifying a season.</dd></div>
+          <div><dt>Who qualifies</dt><dd>At least 20 games and 20 minutes per game. That puts 195 of 501 players on the board this season. Everyone else still has a page with their stats.</dd></div>
+          <div><dt>Advanced stats in the tables</dt><dd>The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM directly. Player pages also list eFG%, USG%, TOV%, WS, OBPM, and VORP for context. The top-10 board shows TS%, BPM, and WS/48, and the all-players table sorts on every one of them.</dd></div>
         </dl>
-        <p class="hero__note">Percentiles use average ranks for ties. Raw inputs come from Basketball-Reference per-game and advanced tables plus the standings.</p>
+        <p class="hero__note">Percentiles split ties evenly. Raw inputs come from Basketball-Reference per-game and advanced tables and the standings.</p>
       </div>
     </section>
 
@@ -273,7 +273,7 @@
           <h2 id="source-title">Where the numbers come from</h2>
         </div>
         <div class="source-note">
-          <p>Per-game stats, advanced stats, and standings come from Basketball-Reference for the 2026-27 regular season, retrieved December 23, 2026. The site recomputes every score from that snapshot; the scoring script and data file are published with the site.</p>
+          <p>Per-game stats, advanced stats, and standings come from Basketball-Reference for the 2026-27 regular season, retrieved December 23, 2026. Every score is recomputed from that snapshot, and the scoring script and data file ship with the site.</p>
           <p><a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Basketball-Reference 2026-27</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">Credits</a></p>
         </div>
       </div>

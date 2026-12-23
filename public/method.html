@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Method | MVP race</title>
-    <meta name="description" content="The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
+    <meta name="description" content="The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
     <meta name="robots" content="index,follow">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="MVP race">
     <meta property="og:title" content="Method | MVP race">
-    <meta property="og:description" content="The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
+    <meta property="og:description" content="The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
     <meta property="og:url" content="https://hjkmlhjml.github.io/nba-mvp-race/method.html">
     <meta property="og:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
     <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
     <meta property="og:image:alt" content="The 2026-27 NBA MVP race, scored.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Method | MVP race">
-    <meta name="twitter:description" content="The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
+    <meta name="twitter:description" content="The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.">
     <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Method", "description": "The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.", "inLanguage": "en-US"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Method", "description": "The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.", "inLanguage": "en-US"}</script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,7 +54,7 @@
     <div class="shell">
       <header class="page-head">
         <h1>Method</h1>
-        <p class="lede">The model is deliberately small: five weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.</p>
+        <p class="lede">The model is deliberately small: six weighted percentiles and an availability multiplier. Every number on this site can be recomputed from the published data file.</p>
       </header>
 
       <div class="section">
@@ -66,25 +66,25 @@
         <h2>The formula</h2>
         <p>MVP Score = 100 × (0.30·Scoring + 0.16·Creation + 0.16·Defense + 0.08·Rebounding + 0.20·Impact + 0.10·Team success) × √(Games ÷ Team games). The six weights add up to 1.00, so a player at the 100th percentile on every input would score 100.</p>
         <h2>Scoring</h2>
-        <p>Points per game times true shooting divided by the league average (.574). This rewards a high-scoring season only to the extent it is also efficient. Volume counts, and efficient volume counts more.</p>
+        <p>Points per game multiplied by true shooting, divided by the league average of .574. Volume counts, and efficient volume counts more.</p>
         <h2>Creation</h2>
-        <p>60 percent percentile of assist percentage (AST%), 40 percent percentile of assist-to-turnover ratio. Assist percentage credits a passer for the share of teammate baskets he creates while on the floor, so it does not punish a low-volume scorer or reward a ball-dominant big.</p>
+        <p>A blend of assist percentage (60 percent) and assist-to-turnover ratio (40 percent). Assist percentage measures the share of teammate baskets a player creates while on the floor, so it rewards real playmaking rather than raw assist totals.</p>
         <h2>Defense</h2>
-        <p>50 percent percentile of defensive box plus-minus (DBPM), 30 percent steal percentage (STL%), 20 percent block percentage (BLK%). The rate stats adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still an estimate; it misses matchup difficulty and scheme.</p>
+        <p>A blend of defensive box plus-minus (50 percent), steal percentage (30 percent), and block percentage (20 percent). The rate stats adjust for minutes and pace, which raw steals and blocks do not. Box-score defense is still an estimate, so it misses matchup difficulty and scheme.</p>
         <h2>Rebounding</h2>
-        <p>Percentile of total rebound percentage (TRB%), the share of available rebounds grabbed while on the floor. The 8 percent weight reflects that rebounding tracks position more than winning.</p>
+        <p>Percentile of total rebound percentage (TRB%), the share of available rebounds a player grabs while on the floor. The 8 percent weight reflects that rebounding tracks position more than winning.</p>
         <h2>Impact</h2>
-        <p>40 percent percentile of box plus-minus (BPM), 30 percent win shares per 48 minutes (WS/48), 30 percent PER. Three public summary metrics blended so one formula&#x27;s quirk does not decide the category. At 20 percent this is the second-heaviest weight.</p>
+        <p>A blend of box plus-minus (40 percent), win shares per 48 minutes (30 percent), and PER (30 percent). Three public summary metrics, averaged so no single formula&#x27;s quirk decides the category. At 20 percent, this is the second-heaviest weight.</p>
         <h2>Team success</h2>
-        <p>Percentile of the player&#x27;s team win percentage. Voters have always rewarded winning; the 10 percent weight keeps team record as a tiebreaker rather than the whole argument.</p>
+        <p>Percentile of the player&#x27;s team win percentage. Winning has always mattered to voters; at 10 percent, team record works as a tiebreaker rather than the whole argument.</p>
         <h2>Availability</h2>
-        <p>Square root of games played divided by the team&#x27;s games. The square root matters: missing 5 of 29 games cuts a score by about 9 percent, not 17, because MVP seasons tolerate some missed time.</p>
+        <p>Square root of games played divided by the team&#x27;s games. The square root softens the penalty: missing 5 of 29 games costs about 9 percent of the score, not 17.</p>
         <h2>Advanced stats on the site</h2>
-        <p>Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM; the rest sit beside them as context. The top-10 board and the all-players table carry the same columns, and every column sorts.</p>
+        <p>Every player page lists the full Basketball-Reference advanced line: true shooting, effective field goal percentage, usage, assist, rebound, and turnover rates, PER, win shares, win shares per 48, OBPM, DBPM, BPM, and VORP. The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM; the rest sit beside them for context. The top-10 board and the all-players table carry the same columns, and every column sorts.</p>
         <h2>Who qualifies</h2>
-        <p>At least 20 games and 20 minutes per game. That excludes small samples such as Anthony Edwards (4 games) and keeps 195 of 501 players on the board.</p>
+        <p>At least 20 games and 20 minutes per game. That leaves 195 of 501 players on the board; short samples like Anthony Edwards&#x27; 4 games sit out.</p>
         <h2>What it does not measure</h2>
-        <p>Clutch performance, playoff results, defensive matchups, lineup context, and injury timing. It is a box-score model built to be read and checked, not a prediction of the award.</p>
+        <p>It leaves out clutch performance, playoff results, defensive matchups, lineup context, and injury timing. Think of it as a box-score argument you can audit, not a prediction of the award.</p>
         </div>
 
         <div class="note" style="margin-top: var(--space-7)">
@@ -97,7 +97,7 @@
       <div class="section section--last">
         <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4)">Data and code</h2>
         <div class="source-note">
-          <p>Stats and standings: Basketball-Reference 2026-27 per-game, advanced, and standings tables, retrieved December 23, 2026. The data snapshot, scoring script, and build script live in the site repository.</p>
+          <p>Stats and standings come from Basketball-Reference&#x27;s 2026-27 per-game, advanced, and standings tables, retrieved December 23, 2026. The data snapshot, scoring script, and build script live in the site repository.</p>
           <p><a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Basketball-Reference 2026-27</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">Credits</a></p>
         </div>
       </div>
