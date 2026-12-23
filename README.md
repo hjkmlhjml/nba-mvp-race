@@ -1,4 +1,4 @@
-# NBA MVP race, scored
+# NBA MVP Race Tracker
 
 A static site that shows every 2026-27 NBA player's stats and ranks the qualified field in an MVP race. Data: Basketball-Reference (through December 23, 2026).
 

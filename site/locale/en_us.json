@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "MVP race",
+    "name": "NBA MVP race tracker",
     "tagline": "2026-27 NBA · through December 23",
-    "title": "The 2026-27 NBA MVP race, scored",
+    "title": "NBA MVP Race Tracker",
     "description": "Every 2026-27 NBA player, one number, and a ranked MVP race built from the advanced box score.",
     "language": "en-US"
   },

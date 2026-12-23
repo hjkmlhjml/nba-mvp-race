@@ -26,6 +26,23 @@ def esc(text) -> str:
     return html.escape(str(text), quote=True)
 
 
+def title_case(text: str) -> str:
+    """Capitalize the first letter of every word; leave words that already carry capitals (NBA, MVP) alone."""
+    text = text.strip().rstrip(".")
+    words = []
+    for word in text.split(" "):
+        if not word:
+            words.append(word)
+            continue
+        words.append(word if any(ch.isupper() for ch in word) else word[0].upper() + word[1:])
+    return " ".join(words)
+
+
+def heading(text: str) -> str:
+    """Every page heading: Title Case, ending with a semicolon."""
+    return esc(title_case(text)) + ";"
+
+
 def f1(value) -> str:
     return f"{value:.1f}"
 
@@ -246,7 +263,7 @@ class Site:
       <div class="shell hero__grid">
         <div>
           <p class="kicker">{esc(hero["kicker"])}</p>
-          <h1 id="hero-title">{esc(hero["title"])}</h1>
+          <h1 id="hero-title">{heading(hero["title"])}</h1>
           <p class="lede">{esc(hero["lede"])}</p>
           <div class="hero__actions">
             <a class="button button--primary" href="#board">{esc(hero["primaryCta"])}</a>
@@ -268,7 +285,7 @@ class Site:
       <div class="shell">
         <div class="section__head">
           <p class="kicker">{esc(board["kicker"])}</p>
-          <h2 id="board-title">{esc(board["title"])}</h2>
+          <h2 id="board-title">{heading(board["title"])}</h2>
           <p>{esc(board["lede"].format(date=self.date_long))}</p>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="{esc(board["caption"])}">
@@ -305,7 +322,7 @@ class Site:
       <div class="shell">
         <div class="section__head">
           <p class="kicker">{esc(formula["kicker"])}</p>
-          <h2 id="formula-title">{esc(formula["title"])}</h2>
+          <h2 id="formula-title">{heading(formula["title"])}</h2>
           <p>{esc(formula["lede"])}</p>
         </div>
         <pre class="formula" aria-label="MVP score formula">{formula_line}</pre>
@@ -324,7 +341,7 @@ class Site:
     <section class="section section--last" aria-labelledby="source-title">
       <div class="shell">
         <div class="section__head">
-          <h2 id="source-title">{esc(L["home"]["sourceTitle"])}</h2>
+          <h2 id="source-title">{heading(L["home"]["sourceTitle"])}</h2>
         </div>
         <div class="source-note">
           <p>{esc(L["home"]["sourceBody"].format(date=self.date_long))}</p>
@@ -404,7 +421,7 @@ class Site:
         body = f"""  <main id="main">
     <div class="shell">
       <header class="page-head">
-        <h1>{esc(L["title"])}</h1>
+        <h1>{heading(L["title"])}</h1>
         <p class="lede">{esc(L["lede"])}</p>
       </header>
 
@@ -477,7 +494,7 @@ class Site:
         lm = leader["mvp"]
         f = LOCALE["formula"]
         sections = "\n".join(
-            f"        <h2>{esc(title)}</h2>\n        <p>{esc(text)}</p>" for title, text in L["sections"]
+            f"        <h2>{heading(title)}</h2>\n        <p>{esc(text)}</p>" for title, text in L["sections"]
         )
         formula_line = (
             '<span class="op">MVP score</span> = 100 × (\n'
@@ -488,7 +505,7 @@ class Site:
         body = f"""  <main id="main">
     <div class="shell">
       <header class="page-head">
-        <h1>{esc(L["title"])}</h1>
+        <h1>{heading(L["title"])}</h1>
         <p class="lede">{esc(L["lede"])}</p>
       </header>
 
@@ -506,7 +523,7 @@ class Site:
       </div>
 
       <div class="section section--last">
-        <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4)">{esc(L["sourceTitle"])}</h2>
+        <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4)">{heading(L["sourceTitle"])}</h2>
         <div class="source-note">
           <p>{esc(L["sourceBody"].format(date=self.date_long))}</p>
           <p><a href="{BREF}_per_game.html" rel="noopener noreferrer">{esc(L["sourceLink"])}</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">{esc(L["creditsLink"])}</a></p>
@@ -638,7 +655,7 @@ class Site:
       <header class="page-head player-head">
         <div class="player-head__id">
           <p class="kicker">{esc(kicker)}</p>
-          <h1>{esc(p["name"])}</h1>
+          <h1>{heading(p["name"])}</h1>
         </div>
 {rank_block}
       </header>
@@ -699,7 +716,7 @@ class Site:
         body = f"""  <main id="main">
     <div class="shell">
       <header class="page-head">
-        <h1>{esc(L["title"])}</h1>
+        <h1>{heading(L["title"])}</h1>
         <p class="lede">{esc(L["body"])}</p>
       </header>
       <div class="hero__actions">

@@ -26,11 +26,11 @@ pad = 72
 
 d.text((pad, pad), "2026-27 NBA MVP race", font=font("JetBrainsMono-Regular.ttf", 22), fill=ACCENT)
 
-headline = font("PublicSans-Medium.ttf", 92)
+headline = font("PublicSans-Medium.ttf", 84)
 y = 132
-for line in ["The MVP race,", "scored."]:
+for line in ["NBA MVP Race Tracker"]:
     d.text((pad, y), line, font=headline, fill=INK)
-    y += 102
+    y += 96
 
 y += 24
 d.line((pad, y, W - pad, y), fill=LINE, width=2)
