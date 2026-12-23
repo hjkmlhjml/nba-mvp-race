@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>NBA MVP Race Tracker</title>
+    <meta name="description" content="Every 2026-27 NBA player, one number, and a ranked MVP race built from the advanced box score.">
+    <meta name="robots" content="index,follow">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://hjkmlhjml.github.io/nba-mvp-race/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NBA MVP race tracker">
+    <meta property="og:title" content="NBA MVP Race Tracker">
+    <meta property="og:description" content="Every 2026-27 NBA player, one number, and a ranked MVP race built from the advanced box score.">
+    <meta property="og:url" content="https://hjkmlhjml.github.io/nba-mvp-race/index.html">
+    <meta property="og:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The 2026-27 NBA MVP race, scored.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NBA MVP Race Tracker">
+    <meta name="twitter:description" content="Every 2026-27 NBA player, one number, and a ranked MVP race built from the advanced box score.">
+    <meta name="twitter:image" content="https://hjkmlhjml.github.io/nba-mvp-race/assets/og.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "NBA MVP Race Tracker", "description": "Every 2026-27 NBA player, one number, and a ranked MVP race built from the advanced box score.", "inLanguage": "en-US", "about": {"@type": "SportsEvent", "name": "2026-27 NBA Most Valuable Player race"}, "url": "https://hjkmlhjml.github.io/nba-mvp-race/"}</script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/public-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/tokens.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script>(function(){try{var t=localStorage.getItem('as-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href="index.html">
+          <span class="brand__name">NBA MVP race tracker</span>
+          <span class="brand__meta">2026-27 NBA · through December 23</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">The board</a>
+          <a href="players.html">All players</a>
+          <a href="method.html">Method</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-11.4 12.8l.7 -.7m12.1 .7l-.7 -.7"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+        </button>
+      </div>
+    </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero__grid">
+        <div>
+          <p class="kicker">2026-27 regular season · through December 23, 2026</p>
+          <h1 id="hero-title">The MVP Race, Scored:</h1>
+          <p class="lede">Every player in the league this season, boiled down to one number. It blends scoring, playmaking, defense, rebounding, overall impact, and team success, then trims the total for games missed. 195 players have played enough to qualify.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#board">See the board</a>
+            <a class="button button--secondary" href="method.html">How the formula works</a>
+          </div>
+        </div>
+        <aside class="leader-card" aria-label="Leading the race">
+          <p class="leader-card__label">Leading the race</p>
+          <p class="leader-card__name"><a href="players/flaggco01.html">Cooper Flagg</a></p>
+          <p class="leader-card__team">Dallas Mavericks · 16-11</p>
+          <p class="leader-card__score"><strong>87.7</strong><span>MVP score out of 100</span></p>
+          <div class="score-bar" aria-hidden="true"><span style="width:87.7%"></span></div>
+          <p class="leader-card__line">26.6 points, 6.8 rebounds, and 7.7 assists a game for a 16-11 team.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="board" aria-labelledby="board-title">
+      <div class="shell">
+        <div class="section__head">
+          <p class="kicker">The board</p>
+          <h2 id="board-title">Top 10 Right Now:</h2>
+          <p>Ten names lead the race through December 23, 2026. Open any player to see exactly how his score was built.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="MVP race standings, top 10">
+          <table class="data board">
+            <caption>MVP race standings, top 10</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Player</th>
+                <th scope="col">Team</th>
+                <th scope="col" class="is-num">W-L</th>
+                <th scope="col" class="is-num">PTS</th>
+                <th scope="col" class="is-num">REB</th>
+                <th scope="col" class="is-num">AST</th>
+                <th scope="col" class="is-num">TS%</th>
+                <th scope="col" class="is-num">BPM</th>
+                <th scope="col" class="is-num">WS/48</th>
+                <th scope="col">MVP</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr class="is-first">
+            <td class="rank">1</td>
+            <td class="player-cell"><a href="players/flaggco01.html">Cooper Flagg</a></td>
+            <td>DAL</td>
+            <td class="is-num">16-11</td>
+            <td class="is-num">26.6</td>
+            <td class="is-num">6.8</td>
+            <td class="is-num">7.7</td>
+            <td class="is-num">60.5</td>
+            <td class="is-num">8.3</td>
+            <td class="is-num">0.218</td>
+            <td><div class="score-cell"><strong>87.7</strong><div class="score-bar" aria-hidden="true"><span style="width:87.7%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">2</td>
+            <td class="player-cell"><a href="players/jokicni01.html">Nikola Jokić</a></td>
+            <td>DEN</td>
+            <td class="is-num">15-12</td>
+            <td class="is-num">23.6</td>
+            <td class="is-num">10.1</td>
+            <td class="is-num">8.9</td>
+            <td class="is-num">61.4</td>
+            <td class="is-num">6.8</td>
+            <td class="is-num">0.180</td>
+            <td><div class="score-cell"><strong>87.0</strong><div class="score-bar" aria-hidden="true"><span style="width:87.0%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">3</td>
+            <td class="player-cell"><a href="players/antetgi01.html">Giannis Antetokounmpo</a></td>
+            <td>MIA</td>
+            <td class="is-num">20-9</td>
+            <td class="is-num">27.4</td>
+            <td class="is-num">12.7</td>
+            <td class="is-num">5.3</td>
+            <td class="is-num">62.9</td>
+            <td class="is-num">8.6</td>
+            <td class="is-num">0.231</td>
+            <td><div class="score-cell"><strong>86.5</strong><div class="score-bar" aria-hidden="true"><span style="width:86.5%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">4</td>
+            <td class="player-cell"><a href="players/wembavi01.html">Victor Wembanyama</a></td>
+            <td>SAS</td>
+            <td class="is-num">25-6</td>
+            <td class="is-num">31.9</td>
+            <td class="is-num">12.5</td>
+            <td class="is-num">3.1</td>
+            <td class="is-num">62.6</td>
+            <td class="is-num">15.4</td>
+            <td class="is-num">0.324</td>
+            <td><div class="score-cell"><strong>85.4</strong><div class="score-bar" aria-hidden="true"><span style="width:85.4%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">5</td>
+            <td class="player-cell"><a href="players/sengual01.html">Alperen Şengün</a></td>
+            <td>HOU</td>
+            <td class="is-num">21-8</td>
+            <td class="is-num">22.3</td>
+            <td class="is-num">8.8</td>
+            <td class="is-num">7.4</td>
+            <td class="is-num">63.2</td>
+            <td class="is-num">8.2</td>
+            <td class="is-num">0.252</td>
+            <td><div class="score-cell"><strong>84.1</strong><div class="score-bar" aria-hidden="true"><span style="width:84.1%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">6</td>
+            <td class="player-cell"><a href="players/tatumja01.html">Jayson Tatum</a></td>
+            <td>BOS</td>
+            <td class="is-num">21-8</td>
+            <td class="is-num">27.7</td>
+            <td class="is-num">7.2</td>
+            <td class="is-num">6.9</td>
+            <td class="is-num">57.6</td>
+            <td class="is-num">7.1</td>
+            <td class="is-num">0.200</td>
+            <td><div class="score-cell"><strong>81.3</strong><div class="score-bar" aria-hidden="true"><span style="width:81.3%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">7</td>
+            <td class="player-cell"><a href="players/adebaba01.html">Bam Adebayo</a></td>
+            <td>MIA</td>
+            <td class="is-num">20-9</td>
+            <td class="is-num">20.1</td>
+            <td class="is-num">8.7</td>
+            <td class="is-num">3.3</td>
+            <td class="is-num">61.8</td>
+            <td class="is-num">3.6</td>
+            <td class="is-num">0.199</td>
+            <td><div class="score-cell"><strong>80.9</strong><div class="score-bar" aria-hidden="true"><span style="width:80.9%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">8</td>
+            <td class="player-cell"><a href="players/doncilu01.html">Luka Dončić</a></td>
+            <td>LAL</td>
+            <td class="is-num">23-6</td>
+            <td class="is-num">36.5</td>
+            <td class="is-num">6.7</td>
+            <td class="is-num">7.8</td>
+            <td class="is-num">60.9</td>
+            <td class="is-num">8.1</td>
+            <td class="is-num">0.212</td>
+            <td><div class="score-cell"><strong>79.3</strong><div class="score-bar" aria-hidden="true"><span style="width:79.3%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">9</td>
+            <td class="player-cell"><a href="players/avdijde01.html">Deni Avdija</a></td>
+            <td>POR</td>
+            <td class="is-num">17-12</td>
+            <td class="is-num">23.3</td>
+            <td class="is-num">7.4</td>
+            <td class="is-num">6.3</td>
+            <td class="is-num">57.9</td>
+            <td class="is-num">5.1</td>
+            <td class="is-num">0.149</td>
+            <td><div class="score-cell"><strong>76.3</strong><div class="score-bar" aria-hidden="true"><span style="width:76.3%"></span></div></div></td>
+          </tr>
+          <tr>
+            <td class="rank">10</td>
+            <td class="player-cell"><a href="players/murraja01.html">Jamal Murray</a></td>
+            <td>DEN</td>
+            <td class="is-num">15-12</td>
+            <td class="is-num">25.6</td>
+            <td class="is-num">4.4</td>
+            <td class="is-num">5.5</td>
+            <td class="is-num">64.3</td>
+            <td class="is-num">5.2</td>
+            <td class="is-num">0.172</td>
+            <td><div class="score-cell"><strong>76.2</strong><div class="score-bar" aria-hidden="true"><span style="width:76.2%"></span></div></div></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero__actions">
+          <a class="button button--secondary" href="players.html">All 501 players</a>
+          <a class="button button--secondary" href="method.html">Read the method</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="formula-title">
+      <div class="shell">
+        <div class="section__head">
+          <p class="kicker">The formula</p>
+          <h2 id="formula-title">How The Score Works:</h2>
+          <p>Six pieces, each ranked against the 195 qualified players. A score of 90 means a player sits in the top tenth of the board on that piece.</p>
+        </div>
+        <pre class="formula" aria-label="MVP score formula"><span class="op">MVP score</span> = 100 × (
+  <span class="w">0.30</span>·Scoring + <span class="w">0.16</span>·Creation + <span class="w">0.16</span>·Defense
+  + <span class="w">0.08</span>·Rebounding + <span class="w">0.20</span>·Impact + <span class="w">0.10</span>·Team success
+) × √(Games ÷ Team games)</pre>
+        <dl class="weights">
+          <div><dt>Scoring <span class="w">0.30</span></dt><dd>Points per game, adjusted for how efficiently the player scores. Volume matters, and efficient volume matters more.</dd></div>
+          <div><dt>Creation <span class="w">0.16</span></dt><dd>A mix of assist percentage and assist-to-turnover ratio. It rewards the passer who sets up a real share of his team&#x27;s baskets without giving the ball away.</dd></div>
+          <div><dt>Defense <span class="w">0.16</span></dt><dd>Defensive box plus-minus, plus steal and block rates. Those rates account for minutes and pace, which raw steal and block totals do not.</dd></div>
+          <div><dt>Rebounding <span class="w">0.08</span></dt><dd>Rebound percentage: the share of available boards a player grabs while he is on the floor. It gets a smaller weight because rebounding says more about position than winning.</dd></div>
+          <div><dt>Impact <span class="w">0.20</span></dt><dd>Three public catch-all metrics, averaged: BPM, win shares per 48 minutes, and PER. If one formula has a quirk, the other two keep it honest.</dd></div>
+          <div><dt>Team success <span class="w">0.10</span></dt><dd>How much the player&#x27;s team wins. At 10 percent it works as a tiebreaker, not the whole case.</dd></div>
+        </dl>
+        <dl class="defs" style="margin-top: var(--space-6)">
+          <div><dt>Availability</dt><dd>Square root of games played divided by team games. Miss a few games and your score dips: miss a chunk of the season and it really hurts.</dd></div>
+          <div><dt>Who qualifies</dt><dd>Players need at least 20 games and 20 minutes a game to make the board. That leaves 195 of 501 this season. Everyone else still has a page with their stats.</dd></div>
+          <div><dt>Advanced stats in the tables</dt><dd>The formula reads TS%, AST%, TRB%, STL%, BLK%, PER, WS/48, DBPM, and BPM straight from the advanced box score. Player pages also show eFG%, USG%, TOV%, WS, OBPM, and VORP for context. The top-10 board shows TS%, BPM, and WS/48, and the all-players table sorts on all of them.</dd></div>
+        </dl>
+        <p class="hero__note">Ties split evenly. Numbers come from Basketball-Reference&#x27;s per-game and advanced tables and the standings.</p>
+      </div>
+    </section>
+
+    <section class="section section--last" aria-labelledby="source-title">
+      <div class="shell">
+        <div class="section__head">
+          <h2 id="source-title">Where The Numbers Come From:</h2>
+        </div>
+        <div class="source-note">
+          <p>Per-game stats, advanced stats, and standings come from Basketball-Reference for the 2026-27 season, pulled on December 23, 2026. Every score is recalculated from that snapshot, and the data file and scoring script ship with the site.</p>
+          <p><a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Basketball-Reference 2026-27</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">Credits</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <p>A stats model of the 2026-27 MVP race, built on Basketball-Reference data. Stats through December 23, 2026. <span aria-hidden="true">&middot;</span> <span data-year></span></p>
+        <nav aria-label="Footer">
+          <a href="players.html">All players</a>
+          <a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" rel="noopener noreferrer">Data source</a>
+          <a href="assets/CREDITS.md">Credits</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="assets/main.js" defer></script>
+  </body>
+</html>

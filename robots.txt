@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hjkmlhjml.github.io/nba-mvp-race/sitemap.xml

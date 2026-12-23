@@ -1,0 +1,111 @@
+/* Design tokens for the NBA MVP race site.
+   Layer 1: primitives. Layer 2: semantic tokens; components use only these.
+   Both themes are defined together so a missing value is obvious. */
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Primitives: spacing (4px steps) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Primitives: radius, one family */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Primitives: type */
+  --font-sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* Primitives: motion */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Semantic: light theme */
+  --surface-canvas: #f4f2ec;
+  --surface-raised: #fcfbf7;
+  --surface-sunken: #e9e6dd;
+  --surface-code: #ece9e0;
+  --text-primary: #17160f;
+  --text-muted: #56544a;
+  --border-subtle: #d4d0c4;
+  --border-strong: #8b8676;
+  --accent: #b03a12;
+  --accent-hover: #8f2e0d;
+  --accent-contrast: #ffffff;
+  --focus-ring: #b03a12;
+  --selection-bg: #f2dad0;
+  --bar-track: #e4e0d5;
+  --danger: #a1231b;
+  --success: #1f6247;
+  --warning: #7a5300;
+}
+
+[data-theme="dark"] {
+  --surface-canvas: #101010;
+  --surface-raised: #181816;
+  --surface-sunken: #090908;
+  --surface-code: #151513;
+  --text-primary: #ece9df;
+  --text-muted: #a5a193;
+  --border-subtle: #2c2c27;
+  --border-strong: #6a675e;
+  --accent: #ff7d55;
+  --accent-hover: #ff9878;
+  --accent-contrast: #1a0b05;
+  --focus-ring: #ff7d55;
+  --selection-bg: #4a1f12;
+  --bar-track: #26261f;
+  --danger: #ff8f84;
+  --success: #7bd3a8;
+  --warning: #e6c168;
+}
