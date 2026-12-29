@@ -217,7 +217,7 @@ BANNED = [
     (r"lucide", "Lucide icons"),
     (r"animate-spin|spinner", "spinner (UI-09)"),
     (r"rounded-full|border-radius:\s*9999", "capsule pills (UI-11)"),
-    (r"font-family[^;]*(Inter|Geist|Space Grotesk)", "banned font family (UI-02)"),
+    (r"font-family[^;]*(Inter|Geist|Space Grotesk|JetBrains Mono|IBM Plex Mono)", "banned font family (UI-02)"),
 ]
 EMOJI = ["\u2728", "\U0001f680", "\U0001f389", "\U0001f525", "\U0001f4a1", "\U0001f3af", "\U0001f605"]
 

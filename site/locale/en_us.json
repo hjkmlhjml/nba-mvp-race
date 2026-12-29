@@ -15,20 +15,7 @@
     "themeToDark": "Switch to dark theme",
     "themeToLight": "Switch to light theme"
   },
-  "hero": {
-    "kicker": "2026-27 regular season · through December 23, 2026",
-    "title": "The MVP race, scored.",
-    "lede": "Every player in the league this season, boiled down to one number. It blends scoring, playmaking, defense, rebounding, overall impact, and team success, then trims the total for games missed. 195 players have played enough to qualify.",
-    "primaryCta": "See the board",
-    "secondaryCta": "How the formula works",
-    "leaderLabel": "Leading the race",
-    "leaderScoreLabel": "MVP score",
-    "leaderOutOf": "out of 100",
-    "leaderLine": "{pts} points, {reb} rebounds, and {ast} assists a game for a {wins}-{losses} team.",
-    "leaderLink": "See the full breakdown"
-  },
   "board": {
-    "kicker": "The board",
     "title": "Top 10 right now",
     "lede": "Ten names lead the race through {date}. Open any player to see exactly how his score was built.",
     "caption": "MVP race standings, top 10",
@@ -47,15 +34,20 @@
     "methodLink": "Read the method"
   },
   "home": {
+    "title": "The 2026-27 MVP race, scored out of 100",
+    "lede": "Every player in the league this season, boiled down to one number. It blends scoring, playmaking, defense, rebounding, overall impact, and team success, then trims the total for games missed. 195 players have played enough to qualify.",
+    "chartTitle": "The top 10 on the same scale",
+    "chartSummary": "{leader} leads {second} by {gap} points. Eighth place sits {drop} back.",
+    "chartCaption": "MVP score out of 100 for the top 10. The axis runs from {lo} to {hi}.",
     "sourceTitle": "Where the numbers come from",
     "sourceBody": "Per-game stats, advanced stats, and standings come from Basketball-Reference for the 2026-27 season, pulled on {date}. Every score is recalculated from that snapshot, and the data file and scoring script ship with the site.",
     "sourceLink": "Basketball-Reference 2026-27",
     "creditsLink": "Credits"
   },
   "formula": {
-    "kicker": "The formula",
     "title": "How the score works",
     "lede": "Six pieces, each ranked against the 195 qualified players. A score of 90 means a player sits in the top tenth of the board on that piece.",
+    "weightsTitle": "Weights",
     "weights": [
       [
         "Scoring",
