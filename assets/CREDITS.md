@@ -9,7 +9,7 @@ This site is self-contained: no stock photos, no third-party scripts, no hotlink
 
 ## Fonts
 
-- **Public Sans** (weights 400, 500) and **JetBrains Mono** (weight 400), SIL Open Font License 1.1. Self-hosted in `assets/fonts/` (latin subsets from Fontsource, <https://fontsource.org/fonts/public-sans> and <https://fontsource.org/fonts/jetbrains-mono>). License texts: `assets/fonts/OFL-PublicSans.txt` and `assets/fonts/OFL-JetBrainsMono.txt`.
+- **Public Sans** (weights 400, 500), SIL Open Font License 1.1. Self-hosted in `assets/fonts/` (latin subsets from Fontsource, <https://fontsource.org/fonts/public-sans>). License text: `assets/fonts/OFL-PublicSans.txt`. The formula block uses the platform monospace stack; no mono webfont ships.
 
 ## Icons
 
