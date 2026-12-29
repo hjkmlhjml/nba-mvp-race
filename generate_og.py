@@ -24,7 +24,7 @@ img = Image.new("RGB", (W, H), BG)
 d = ImageDraw.Draw(img)
 pad = 72
 
-d.text((pad, pad), "2026-27 NBA MVP race", font=font("JetBrainsMono-Regular.ttf", 22), fill=ACCENT)
+d.text((pad, pad), "2026-27 NBA MVP race", font=font("PublicSans-Medium.ttf", 22), fill=ACCENT)
 
 headline = font("PublicSans-Medium.ttf", 84)
 y = 132
@@ -40,7 +40,7 @@ d.text((pad, y), "Every player. One formula. Six percentiles and games played.",
        font=font("PublicSans-Regular.ttf", 28), fill=INK)
 y += 48
 d.text((pad, y), "Scoring · Creation · Defense · Rebounding · Impact · Team success × Availability",
-       font=font("JetBrainsMono-Regular.ttf", 20), fill=MUTED)
+       font=font("PublicSans-Regular.ttf", 20), fill=MUTED)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 img.save(OUT, "PNG", optimize=True)

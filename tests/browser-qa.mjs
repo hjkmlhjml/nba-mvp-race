@@ -57,8 +57,13 @@ const home = await page.evaluate(() => {
     shadows: [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).boxShadow !== "none").length,
     backdrop: [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).backdropFilter !== "none").length,
     capsule: [...document.querySelectorAll(".button, .tag, .leader-card")].filter((el) => parseFloat(getComputedStyle(el).borderRadius) > 20).length,
-    leader: document.querySelector(".leader-card__name").textContent.trim(),
-    score: document.querySelector(".leader-card__score strong").textContent.trim(),
+    leader: document.querySelector(".chart__plot li:first-child .chart__name a").textContent.trim(),
+    score: document.querySelector(".chart__plot li:first-child .chart__val").textContent.trim(),
+    chartRows: document.querySelectorAll(".chart__plot li").length,
+    chartDots: document.querySelectorAll(".chart__plot .chart__dot").length,
+    chartMono: getComputedStyle(document.querySelector(".chart__name a")).fontFamily,
+    thMono: getComputedStyle(document.querySelector(".board thead th")).fontFamily,
+    thTransform: getComputedStyle(document.querySelector(".board thead th")).textTransform,
     boardRows: document.querySelectorAll(".board tbody tr").length,
     firstRow: document.querySelector(".board tbody tr td.player-cell").textContent.trim(),
     lastRow: [...document.querySelectorAll(".board tbody tr td.player-cell")].pop().textContent.trim(),
@@ -70,24 +75,28 @@ log("body font is Public Sans", /Public Sans/.test(home.font), home.font);
 log("no box-shadow computed on home", home.shadows === 0, `count=${home.shadows}`);
 log("no backdrop-filter computed on home", home.backdrop === 0, `count=${home.backdrop}`);
 log("no capsule radii on controls", home.capsule === 0, `count=${home.capsule}`);
-log("leader card shows #1 Cooper Flagg 87.7", home.leader === "Cooper Flagg" && home.score === "87.7", `${home.leader} ${home.score}`);
+log("chart leader shows #1 Cooper Flagg 87.7", home.leader === "Cooper Flagg" && home.score === "87.7", `${home.leader} ${home.score}`);
+log("race chart plots the top 10 on one scale", home.chartRows === 10 && home.chartDots === 10, `${home.chartRows} rows, ${home.chartDots} dots`);
+log("chart labels and table headers use the UI sans", /Public Sans/.test(home.chartMono) && /Public Sans/.test(home.thMono), `${home.chartMono} | ${home.thMono}`);
+log("table headers are sentence case, not uppercase mono labels", home.thTransform === "none", home.thTransform);
+const monoUses = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((el) => /mono|Menlo|Consolas/i.test(getComputedStyle(el).fontFamily) && !el.closest(".formula") && !["CODE", "PRE", "KBD", "SAMP"].includes(el.tagName)).map((el) => el.className || el.tagName).slice(0, 5));
+log("no mono font outside the formula block on home", monoUses.length === 0, monoUses.join(" | "));
 log("board has 10 rows and starts with the leader", home.boardRows === 10 && home.firstRow === home.leader, `${home.boardRows} rows, first=${home.firstRow}, last=${home.lastRow}`);
 const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".board thead th")].map((th) => th.textContent.trim()));
 log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].every((h) => boardHeads.includes(h)), boardHeads.join(" | "));
 const homeAdvancedNote = await page.evaluate(() => document.body.textContent.includes("Advanced stats in the tables"));
 log("home formula section carries the advanced stats note", homeAdvancedNote, String(homeAdvancedNote));
 const headingCaps = await page.evaluate(() => [...document.querySelectorAll("h1, h2")].map((h) => h.textContent.trim()));
-const headingOk = headingCaps.every((h) => h.endsWith(":") && h.slice(0, -1).split(" ").every((w) => !w || /[A-Z0-9]/.test(w[0])));
-log("every heading is Title Case and ends with a colon", headingOk, headingCaps.join(" | "));
+const headingOk = headingCaps.every((h) => !h.endsWith(":") && !h.endsWith("."));
+log("every heading is plain sentence case with no trailing colon", headingOk, headingCaps.join(" | "));
 const siteTitle = await page.title();
 log("site name is NBA MVP Race Tracker", siteTitle === "NBA MVP Race Tracker", siteTitle);
 const caps = await page.evaluate(() => ({
-  kicker: getComputedStyle(document.querySelector(".kicker")).textTransform,
   h1: getComputedStyle(document.querySelector("h1")).textTransform,
   button: getComputedStyle(document.querySelector(".button")).textTransform,
   nav: getComputedStyle(document.querySelector(".site-nav a")).textTransform,
 }));
-log("capitalization system: mono labels uppercase; headings Title Case; buttons/nav sentence case", caps.kicker === "uppercase" && caps.h1 === "none" && caps.button === "none" && caps.nav === "none", JSON.stringify(caps));
+log("capitalization: headings, buttons and nav all sentence case, no uppercase transform", caps.h1 === "none" && caps.button === "none" && caps.nav === "none", JSON.stringify(caps));
 
 // ---------- theme toggle by keyboard ----------
 await page.focus("[data-theme-toggle]");
@@ -135,8 +144,12 @@ const explorerHeads = await page.evaluate(() => [...document.querySelectorAll(".
 log("explorer exposes advanced columns (PER, WS/48, OBPM, DBPM, VORP, eFG%, AST%)", ["PER", "WS/48", "OBPM", "DBPM", "VORP", "eFG%", "AST%", "TRB%", "TOV%"].every((h) => explorerHeads.includes(h)), `${explorerHeads.length} columns: ${explorerHeads.join(" | ")}`);
 const stickyColumn = await page.evaluate(() => getComputedStyle(document.querySelector(".explorer tbody td:first-child")).position);
 log("player column is pinned while advanced columns scroll", stickyColumn === "sticky", stickyColumn);
-const headerCaps = await page.evaluate(() => getComputedStyle(document.querySelector(".explorer .sort-btn")).textTransform);
-log("explorer column headers are uppercase", headerCaps === "uppercase", headerCaps);
+const headerCaps = await page.evaluate(() => {
+  const el = document.querySelector(".explorer .sort-btn");
+  const cs = getComputedStyle(el);
+  return { transform: cs.textTransform, family: cs.fontFamily };
+});
+log("explorer column headers are sentence-case UI sans", headerCaps.transform === "none" && /Public Sans/.test(headerCaps.family), JSON.stringify(headerCaps));
 
 await page.click("#page-next");
 await wait(150);
@@ -268,7 +281,7 @@ const playerInfo = await page.evaluate(() => ({
   pcts: [...document.querySelectorAll(".breakdown tbody .percent-bar span")].map((s) => s.style.width),
   nextLink: document.querySelector(".neighbours a:last-child")?.getAttribute("href"),
 }));
-log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo:" && playerInfo.score === "86.5" && /#3 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
+log("player page: one h1, name, score, rank", playerInfo.h1 === 1 && playerInfo.name === "Giannis Antetokounmpo" && playerInfo.score === "86.5" && /#3 of 195/.test(playerInfo.rank), JSON.stringify({ name: playerInfo.name, score: playerInfo.score, rank: playerInfo.rank }));
 const facts = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".facts div")].map((d) => [d.querySelector("dt").textContent.trim(), d.querySelector("dd").textContent.trim()])));
 const blockTitles = await page.evaluate(() => [...document.querySelectorAll(".block-title")].map((e) => e.textContent.trim()));
 log("player page shows per-game and advanced stats grids", ["Per game", "Advanced"].every((t) => blockTitles.includes(t)) && facts["PER"] === "29.4" && facts["VORP"] === "2.3" && facts["OBPM"] === "6.3" && facts["DBPM"] === "2.3" && facts["eFG%"] === "61.3" && facts["WS/48"] === "0.231", JSON.stringify({ titles: blockTitles, PER: facts["PER"], VORP: facts["VORP"], eFG: facts["eFG%"], WS48: facts["WS/48"] }));
@@ -279,7 +292,7 @@ await Promise.all([
   page.waitForNavigation({ waitUntil: "networkidle0" }),
   page.click(".neighbours a:last-child"),
 ]);
-log("next-on-board link opens Victor Wembanyama", (await page.evaluate(() => document.querySelector("h1").textContent.trim())) === "Victor Wembanyama:", page.url());
+log("next-on-board link opens Victor Wembanyama", (await page.evaluate(() => document.querySelector("h1").textContent.trim())) === "Victor Wembanyama", page.url());
 
 await page.goto(`${BASE}/players/edwaran01.html`, { waitUntil: "networkidle0" });
 const unqualified = await page.evaluate(() => ({
@@ -289,7 +302,7 @@ const unqualified = await page.evaluate(() => ({
   score: !!document.querySelector(".player-rank"),
 }));
 const unqualifiedTitle = await page.evaluate(() => [...document.querySelectorAll(".block-title")].map((el) => el.textContent).join(" | "));
-log("non-qualified player page explains why (Anthony Edwards, 4 games)", unqualified.h1 === "Anthony Edwards:" && /Not on the MVP board/.test(unqualifiedTitle) && /4 games/.test(unqualified.note) && !unqualified.breakdown && !unqualified.score, JSON.stringify({ ...unqualified, title: unqualifiedTitle }));
+log("non-qualified player page explains why (Anthony Edwards, 4 games)", unqualified.h1 === "Anthony Edwards" && /Not on the MVP board/.test(unqualifiedTitle) && /4 games/.test(unqualified.note) && !unqualified.breakdown && !unqualified.score, JSON.stringify({ ...unqualified, title: unqualifiedTitle }));
 
 // ---------- method ----------
 await page.goto(`${BASE}/method.html`, { waitUntil: "networkidle0" });

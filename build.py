@@ -26,21 +26,9 @@ def esc(text) -> str:
     return html.escape(str(text), quote=True)
 
 
-def title_case(text: str) -> str:
-    """Capitalize the first letter of every word; leave words that already carry capitals (NBA, MVP) alone."""
-    text = text.strip().rstrip(".")
-    words = []
-    for word in text.split(" "):
-        if not word:
-            words.append(word)
-            continue
-        words.append(word if any(ch.isupper() for ch in word) else word[0].upper() + word[1:])
-    return " ".join(words)
-
-
 def heading(text: str) -> str:
-    """Every page heading: Title Case, ending with a colon."""
-    return esc(title_case(text)) + ":"
+    """Page headings: sentence case as written in the locale file, no trailing colon or period."""
+    return esc(str(text).strip().rstrip("."))
 
 
 def f1(value) -> str:
@@ -209,22 +197,40 @@ class Site:
         dest.write_text(text, encoding="utf-8")
 
     # ---------- shared bits ----------
-    def score_bar(self, score: float) -> str:
-        width = max(0.0, min(100.0, score))
-        return f'<div class="score-bar" aria-hidden="true"><span style="width:{width:.1f}%"></span></div>'
-
     def record(self, p: dict) -> str:
         return f'{p["teamW"]}-{p["teamL"]}'
 
     # ---------- pages ----------
     def build_home(self):
         L = LOCALE
-        hero = L["hero"]
+        home = L["home"]
         board = L["board"]
         formula = L["formula"]
         top = self.board[:10]
-        leader = self.board[0]
-        lm = leader["mvp"]
+        leader = top[0]
+        second = top[1]
+        eighth = top[7] if len(top) > 7 else top[-1]
+        lo = 5 * int((min(p["mvp"]["score"] for p in top) - 1) // 5)
+        hi = 5 * int(-(-(max(p["mvp"]["score"] for p in top) + 1) // 5))
+        span = hi - lo or 1
+
+        chart_rows = []
+        for p in top:
+            score = p["mvp"]["score"]
+            left = (score - lo) / span * 100
+            chart_rows.append(
+                f"""        <li>
+          <span class="chart__name"><a href="players/{esc(p["id"])}.html">{esc(p["name"])}</a><small>{esc(p["team"])}</small></span>
+          <span class="chart__lane" aria-hidden="true"><span class="chart__dot" style="left:{left:.1f}%"></span></span>
+          <span class="chart__val">{f1(score)}</span>
+        </li>"""
+            )
+
+        ticks = []
+        tick = lo
+        while tick <= hi:
+            ticks.append(f'<span style="left:{(tick - lo) / span * 100:.1f}%">{tick}</span>')
+            tick += 5
 
         rows = []
         for p in top:
@@ -241,15 +247,20 @@ class Site:
             <td class="is-num">{pct1(p["ts"])}</td>
             <td class="is-num">{f1(p["bpm"])}</td>
             <td class="is-num">{p["ws48"]:.3f}</td>
-            <td><div class="score-cell"><strong>{f1(p["mvp"]["score"])}</strong>{self.score_bar(p["mvp"]["score"])}</div></td>
+            <td class="is-num score-cell">{f1(p["mvp"]["score"])}</td>
           </tr>"""
             )
 
         weight_items = []
         for name, weight, desc in formula["weights"]:
             weight_items.append(
-                f"""          <div><dt>{esc(name)} <span class="w">{esc(weight)}</span></dt><dd>{esc(desc.format(leagueTs=f"{self.league_ts:.3f}"))}</dd></div>"""
+                f'        <div><dt>{esc(name)} <span class="w">{esc(weight)}</span></dt><dd>{esc(desc.format(leagueTs=f"{self.league_ts:.3f}"))}</dd></div>'
             )
+
+        weight_list = "\n".join(
+            f'          <li><span>{esc(name)}</span><span class="num">{esc(weight)}</span></li>'
+            for name, weight, _ in formula["weights"]
+        )
 
         formula_line = (
             '<span class="op">MVP score</span> = 100 × (\n'
@@ -258,95 +269,97 @@ class Site:
             ') × √(Games ÷ Team games)'
         )
 
-        body = f"""  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero__grid">
-        <div>
-          <p class="kicker">{esc(hero["kicker"])}</p>
-          <h1 id="hero-title">{heading(hero["title"])}</h1>
-          <p class="lede">{esc(hero["lede"])}</p>
-          <div class="hero__actions">
-            <a class="button button--primary" href="#board">{esc(hero["primaryCta"])}</a>
-            <a class="button button--secondary" href="method.html">{esc(hero["secondaryCta"])}</a>
-          </div>
-        </div>
-        <aside class="leader-card" aria-label="{esc(hero["leaderLabel"])}">
-          <p class="leader-card__label">{esc(hero["leaderLabel"])}</p>
-          <p class="leader-card__name"><a href="players/{esc(leader["id"])}.html">{esc(leader["name"])}</a></p>
-          <p class="leader-card__team">{esc(leader["teamName"])} · {esc(self.record(leader))}</p>
-          <p class="leader-card__score"><strong>{f1(lm["score"])}</strong><span>{esc(hero["leaderScoreLabel"])} {esc(hero["leaderOutOf"])}</span></p>
-          {self.score_bar(lm["score"])}
-          <p class="leader-card__line">{esc(hero["leaderLine"].format(pts=f1(leader["pts"]), reb=f1(leader["reb"]), ast=f1(leader["ast"]), wins=leader["teamW"], losses=leader["teamL"]))}</p>
-        </aside>
+        gap_lead = leader["mvp"]["score"] - second["mvp"]["score"]
+        gap_drop = leader["mvp"]["score"] - eighth["mvp"]["score"]
+        chart_summary = home["chartSummary"].format(
+            leader=leader["name"], second=second["name"], gap=f1(gap_lead), drop=f1(gap_drop)
+        )
+
+        body = f"""  <main id="main" class="shell">
+    <header class="masthead">
+      <h1 id="hero-title">{heading(home["title"])}</h1>
+      <p>{esc(home["lede"])}</p>
+    </header>
+
+    <section class="chart" aria-labelledby="chart-title">
+      <div class="chart__head">
+        <h2 id="chart-title">{heading(home["chartTitle"])}</h2>
+        <p>{esc(chart_summary)}</p>
       </div>
+      <ol class="chart__plot">
+{chr(10).join(chart_rows)}
+      </ol>
+      <div class="chart__axis" aria-hidden="true">
+        <span></span>
+        <div class="chart__ticks">{''.join(ticks)}</div>
+        <span></span>
+      </div>
+      <p class="chart__caption">{esc(home["chartCaption"].format(lo=lo, hi=hi))}</p>
     </section>
 
     <section class="section" id="board" aria-labelledby="board-title">
-      <div class="shell">
-        <div class="section__head">
-          <p class="kicker">{esc(board["kicker"])}</p>
-          <h2 id="board-title">{heading(board["title"])}</h2>
-          <p>{esc(board["lede"].format(date=self.date_long))}</p>
-        </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="{esc(board["caption"])}">
-          <table class="data board">
-            <caption>{esc(board["caption"])}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{esc(board["colRank"])}</th>
-                <th scope="col">{esc(board["colPlayer"])}</th>
-                <th scope="col">{esc(board["colTeam"])}</th>
-                <th scope="col" class="is-num">{esc(board["colRecord"])}</th>
-                <th scope="col" class="is-num">{esc(board["colPts"])}</th>
-                <th scope="col" class="is-num">{esc(board["colReb"])}</th>
-                <th scope="col" class="is-num">{esc(board["colAst"])}</th>
-                <th scope="col" class="is-num">{esc(board["colTs"])}</th>
-                <th scope="col" class="is-num">{esc(board["colBpm"])}</th>
-                <th scope="col" class="is-num">{esc(board["colWs48"])}</th>
-                <th scope="col">{esc(board["colScore"])}</th>
-              </tr>
-            </thead>
-            <tbody>
+      <div class="section__head">
+        <h2 id="board-title">{heading(board["title"])}</h2>
+        <p>{esc(board["lede"].format(date=self.date_long))}</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="{esc(board["caption"])}">
+        <table class="data board">
+          <caption>{esc(board["caption"])}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{esc(board["colRank"])}</th>
+              <th scope="col">{esc(board["colPlayer"])}</th>
+              <th scope="col">{esc(board["colTeam"])}</th>
+              <th scope="col" class="is-num">{esc(board["colRecord"])}</th>
+              <th scope="col" class="is-num">{esc(board["colPts"])}</th>
+              <th scope="col" class="is-num">{esc(board["colReb"])}</th>
+              <th scope="col" class="is-num">{esc(board["colAst"])}</th>
+              <th scope="col" class="is-num">{esc(board["colTs"])}</th>
+              <th scope="col" class="is-num">{esc(board["colBpm"])}</th>
+              <th scope="col" class="is-num">{esc(board["colWs48"])}</th>
+              <th scope="col" class="is-num">{esc(board["colScore"])}</th>
+            </tr>
+          </thead>
+          <tbody>
 {chr(10).join(rows)}
-            </tbody>
-          </table>
-        </div>
-        <div class="hero__actions">
-          <a class="button button--secondary" href="players.html">{esc(board["allPlayers"].format(count=self.meta["playerCount"]))}</a>
-          <a class="button button--secondary" href="method.html">{esc(board["methodLink"])}</a>
-        </div>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note"><strong>{esc(formula["advancedTitle"])}</strong> {esc(formula["advancedText"])}</p>
+      <div class="hero__actions hero__actions--flush">
+        <a class="button button--primary" href="players.html">{esc(board["allPlayers"].format(count=self.meta["playerCount"]))}</a>
+        <a class="button button--secondary" href="method.html">{esc(board["methodLink"])}</a>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="formula-title">
-      <div class="shell">
-        <div class="section__head">
-          <p class="kicker">{esc(formula["kicker"])}</p>
-          <h2 id="formula-title">{heading(formula["title"])}</h2>
-          <p>{esc(formula["lede"])}</p>
-        </div>
+    <div class="below">
+      <section class="below__main" aria-labelledby="rail-title">
+        <h2 id="rail-title">{heading(formula["title"])}</h2>
+        <p>{esc(formula["lede"])}</p>
         <pre class="formula" aria-label="MVP score formula">{formula_line}</pre>
-        <dl class="weights">
-{chr(10).join(weight_items)}
-        </dl>
-        <dl class="defs" style="margin-top: var(--space-6)">
-          <div><dt>{esc(formula["availabilityTitle"])}</dt><dd>{esc(formula["availabilityText"])}</dd></div>
-          <div><dt>{esc(formula["eligibilityTitle"])}</dt><dd>{esc(formula["eligibilityText"].format(minGames=self.model["minGames"], minMpg=self.model["minMpg"], qualified=self.meta["qualifiedCount"], total=self.meta["playerCount"]))}</dd></div>
-          <div><dt>{esc(formula["advancedTitle"])}</dt><dd>{esc(formula["advancedText"])}</dd></div>
-        </dl>
-        <p class="hero__note">{esc(formula["note"])}</p>
-      </div>
-    </section>
+        <p class="table-note">{esc(formula["note"])}</p>
+      </section>
+
+      <aside class="rail" aria-label="{esc(formula["weightsTitle"])}">
+        <h3>{esc(formula["weightsTitle"])}</h3>
+        <ul class="weights--plain">
+{weight_list}
+        </ul>
+        <h3>{esc(formula["availabilityTitle"])}</h3>
+        <p>{esc(formula["availabilityText"])}</p>
+        <h3>{esc(formula["eligibilityTitle"])}</h3>
+        <p>{esc(formula["eligibilityText"].format(minGames=self.model["minGames"], minMpg=self.model["minMpg"], qualified=self.meta["qualifiedCount"], total=self.meta["playerCount"]))}</p>
+        <p><a href="method.html">{esc(board["methodLink"])}</a></p>
+      </aside>
+    </div>
 
     <section class="section section--last" aria-labelledby="source-title">
-      <div class="shell">
-        <div class="section__head">
-          <h2 id="source-title">{heading(L["home"]["sourceTitle"])}</h2>
-        </div>
-        <div class="source-note">
-          <p>{esc(L["home"]["sourceBody"].format(date=self.date_long))}</p>
-          <p><a href="{BREF}_per_game.html" rel="noopener noreferrer">{esc(L["home"]["sourceLink"])}</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">{esc(L["home"]["creditsLink"])}</a></p>
-        </div>
+      <div class="section__head">
+        <h2 id="source-title">{heading(home["sourceTitle"])}</h2>
+      </div>
+      <div class="source-note">
+        <p>{esc(home["sourceBody"].format(date=self.date_long))}</p>
+        <p><a href="{BREF}_per_game.html" rel="noopener noreferrer">{esc(home["sourceLink"])}</a> <span aria-hidden="true">&middot;</span> <a href="assets/CREDITS.md">{esc(home["creditsLink"])}</a></p>
       </div>
     </section>
   </main>"""
@@ -654,8 +667,8 @@ class Site:
     <div class="shell">
       <header class="page-head player-head">
         <div class="player-head__id">
-          <p class="kicker">{esc(kicker)}</p>
           <h1>{heading(p["name"])}</h1>
+          <p class="meta-line">{esc(kicker)}</p>
         </div>
 {rank_block}
       </header>
