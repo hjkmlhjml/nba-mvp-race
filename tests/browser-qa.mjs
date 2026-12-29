@@ -57,16 +57,16 @@ const home = await page.evaluate(() => {
     shadows: [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).boxShadow !== "none").length,
     backdrop: [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).backdropFilter !== "none").length,
     capsule: [...document.querySelectorAll(".button, .tag, .leader-card")].filter((el) => parseFloat(getComputedStyle(el).borderRadius) > 20).length,
-    leader: document.querySelector(".chart__plot li:first-child .chart__name a").textContent.trim(),
-    score: document.querySelector(".chart__plot li:first-child .chart__val").textContent.trim(),
-    chartRows: document.querySelectorAll(".chart__plot li").length,
-    chartDots: document.querySelectorAll(".chart__plot .chart__dot").length,
-    chartMono: getComputedStyle(document.querySelector(".chart__name a")).fontFamily,
-    thMono: getComputedStyle(document.querySelector(".board thead th")).fontFamily,
-    thTransform: getComputedStyle(document.querySelector(".board thead th")).textTransform,
-    boardRows: document.querySelectorAll(".board tbody tr").length,
-    firstRow: document.querySelector(".board tbody tr td.player-cell").textContent.trim(),
-    lastRow: [...document.querySelectorAll(".board tbody tr td.player-cell")].pop().textContent.trim(),
+    leader: document.querySelector(".lb__rows li:first-child .lb__name a").textContent.trim(),
+    score: document.querySelector(".lb__rows li:first-child .lb__val").textContent.trim(),
+    chartRows: document.querySelectorAll(".lb__rows li").length,
+    chartDots: document.querySelectorAll(".lb__rows .lb__dot").length,
+    chartMono: getComputedStyle(document.querySelector(".lb__name a")).fontFamily,
+    thMono: getComputedStyle(document.querySelector(".lb__head")).fontFamily,
+    thTransform: getComputedStyle(document.querySelector(".lb__head")).textTransform,
+    boardRows: document.querySelectorAll(".lb__rows li").length,
+    firstRow: document.querySelector(".lb__rows li .lb__name a").textContent.trim(),
+    lastRow: [...document.querySelectorAll(".lb__rows li .lb__name a")].pop().textContent.trim(),
   };
 });
 log("home h1 count is 1", home.h1 === 1, String(home.h1));
@@ -82,7 +82,7 @@ log("table headers are sentence case, not uppercase mono labels", home.thTransfo
 const monoUses = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((el) => /mono|Menlo|Consolas/i.test(getComputedStyle(el).fontFamily) && !el.closest(".formula") && !["CODE", "PRE", "KBD", "SAMP"].includes(el.tagName)).map((el) => el.className || el.tagName).slice(0, 5));
 log("no mono font outside the formula block on home", monoUses.length === 0, monoUses.join(" | "));
 log("board has 10 rows and starts with the leader", home.boardRows === 10 && home.firstRow === home.leader, `${home.boardRows} rows, first=${home.firstRow}, last=${home.lastRow}`);
-const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".board thead th")].map((th) => th.textContent.trim()));
+const boardHeads = await page.evaluate(() => [...document.querySelectorAll(".lb__head > span")].map((th) => th.textContent.trim()));
 log("board carries advanced columns (TS%, BPM, WS/48)", ["TS%", "BPM", "WS/48"].every((h) => boardHeads.includes(h)), boardHeads.join(" | "));
 const homeAdvancedNote = await page.evaluate(() => document.body.textContent.includes("Advanced stats in the tables"));
 log("home formula section carries the advanced stats note", homeAdvancedNote, String(homeAdvancedNote));
