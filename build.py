@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -210,45 +211,42 @@ class Site:
         leader = top[0]
         second = top[1]
         eighth = top[7] if len(top) > 7 else top[-1]
-        lo = 5 * int((min(p["mvp"]["score"] for p in top) - 1) // 5)
-        hi = 5 * int(-(-(max(p["mvp"]["score"] for p in top) + 1) // 5))
-        span = hi - lo or 1
-
-        chart_rows = []
-        for p in top:
-            score = p["mvp"]["score"]
-            left = (score - lo) / span * 100
-            chart_rows.append(
-                f"""        <li>
-          <span class="chart__name"><a href="players/{esc(p["id"])}.html">{esc(p["name"])}</a><small>{esc(p["team"])}</small></span>
-          <span class="chart__lane" aria-hidden="true"><span class="chart__dot" style="left:{left:.1f}%"></span></span>
-          <span class="chart__val">{f1(score)}</span>
-        </li>"""
-            )
-
+        leader_score = leader["mvp"]["score"]
+        max_gap = max(leader_score - p["mvp"]["score"] for p in top)
+        axis_max = max(1, math.ceil(max_gap))
+        step = 2 if axis_max <= 10 else 5
         ticks = []
-        tick = lo
-        while tick <= hi:
-            ticks.append(f'<span style="left:{(tick - lo) / span * 100:.1f}%">{tick}</span>')
-            tick += 5
+        tick = 0
+        while tick <= axis_max:
+            ticks.append(tick)
+            tick += step
+        if ticks[-1] != axis_max:
+            ticks.append(axis_max)
+        tick_html = "".join(f'<span style="left:{t / axis_max * 100:.1f}%">{t}</span>' for t in ticks)
 
         rows = []
         for p in top:
+            score = p["mvp"]["score"]
             rank = p["mvp"]["rank"]
+            gap = leader_score - score
+            left = gap / axis_max * 100
+            gap_text = "0.0" if rank == 1 else f"−{gap:.1f}"
+            leader_cls = " lb__row--leader" if rank == 1 else ""
             rows.append(
-                f"""          <tr{' class="is-first"' if rank == 1 else ''}>
-            <td class="rank">{rank}</td>
-            <td class="player-cell"><a href="players/{esc(p["id"])}.html">{esc(p["name"])}</a></td>
-            <td>{esc(p["team"])}</td>
-            <td class="is-num">{esc(self.record(p))}</td>
-            <td class="is-num">{f1(p["pts"])}</td>
-            <td class="is-num">{f1(p["reb"])}</td>
-            <td class="is-num">{f1(p["ast"])}</td>
-            <td class="is-num">{pct1(p["ts"])}</td>
-            <td class="is-num">{f1(p["bpm"])}</td>
-            <td class="is-num">{p["ws48"]:.3f}</td>
-            <td class="is-num score-cell">{f1(p["mvp"]["score"])}</td>
-          </tr>"""
+                f"""        <li class="lb__row{leader_cls}">
+          <span class="lb__rank">{rank}</span>
+          <span class="lb__name"><a href="players/{esc(p["id"])}.html">{esc(p["name"])}</a><small>{esc(p["team"])}</small></span>
+          <span class="lb__lane" aria-hidden="true"><span class="lb__dot" style="left:{left:.1f}%"></span></span>
+          <span class="lb__delta is-num">{gap_text}</span>
+          <span class="lb__stat is-num">{esc(self.record(p))}</span>
+          <span class="lb__stat is-num">{f1(p["pts"])}</span>
+          <span class="lb__stat is-num">{f1(p["reb"])}</span>
+          <span class="lb__stat is-num">{f1(p["ast"])}</span>
+          <span class="lb__stat is-num">{pct1(p["ts"])}</span>
+          <span class="lb__stat is-num">{f1(p["bpm"])}</span>
+          <span class="lb__stat is-num">{p["ws48"]:.3f}</span>
+          <span class="lb__val is-num">{f1(score)}</span>
+        </li>"""
             )
 
         weight_items = []
@@ -269,9 +267,9 @@ class Site:
             ') × √(Games ÷ Team games)'
         )
 
-        gap_lead = leader["mvp"]["score"] - second["mvp"]["score"]
-        gap_drop = leader["mvp"]["score"] - eighth["mvp"]["score"]
-        chart_summary = home["chartSummary"].format(
+        gap_lead = leader_score - second["mvp"]["score"]
+        gap_drop = leader_score - eighth["mvp"]["score"]
+        board_lede = board["lede"].format(
             leader=leader["name"], second=second["name"], gap=f1(gap_lead), drop=f1(gap_drop)
         )
 
@@ -281,50 +279,32 @@ class Site:
       <p>{esc(home["lede"])}</p>
     </header>
 
-    <section class="chart" aria-labelledby="chart-title">
-      <div class="chart__head">
-        <h2 id="chart-title">{heading(home["chartTitle"])}</h2>
-        <p>{esc(chart_summary)}</p>
-      </div>
-      <ol class="chart__plot">
-{chr(10).join(chart_rows)}
-      </ol>
-      <div class="chart__axis" aria-hidden="true">
-        <span></span>
-        <div class="chart__ticks">{''.join(ticks)}</div>
-        <span></span>
-      </div>
-      <p class="chart__caption">{esc(home["chartCaption"].format(lo=lo, hi=hi))}</p>
-    </section>
-
-    <section class="section" id="board" aria-labelledby="board-title">
+    <section class="section lb" id="board" aria-labelledby="board-title">
       <div class="section__head">
         <h2 id="board-title">{heading(board["title"])}</h2>
-        <p>{esc(board["lede"].format(date=self.date_long))}</p>
+        <p>{esc(board_lede)}</p>
       </div>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="{esc(board["caption"])}">
-        <table class="data board">
-          <caption>{esc(board["caption"])}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{esc(board["colRank"])}</th>
-              <th scope="col">{esc(board["colPlayer"])}</th>
-              <th scope="col">{esc(board["colTeam"])}</th>
-              <th scope="col" class="is-num">{esc(board["colRecord"])}</th>
-              <th scope="col" class="is-num">{esc(board["colPts"])}</th>
-              <th scope="col" class="is-num">{esc(board["colReb"])}</th>
-              <th scope="col" class="is-num">{esc(board["colAst"])}</th>
-              <th scope="col" class="is-num">{esc(board["colTs"])}</th>
-              <th scope="col" class="is-num">{esc(board["colBpm"])}</th>
-              <th scope="col" class="is-num">{esc(board["colWs48"])}</th>
-              <th scope="col" class="is-num">{esc(board["colScore"])}</th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="lb__head" aria-hidden="true">
+        <span class="lb__rank">{esc(board["colRank"])}</span>
+        <span>{esc(board["colPlayer"])}</span>
+        <span>{esc(board["colGap"])}</span>
+        <span class="lb__delta is-num">{esc(board["colDelta"])}</span>
+        <span class="lb__stat is-num">{esc(board["colRecord"])}</span>
+        <span class="lb__stat is-num">{esc(board["colPts"])}</span>
+        <span class="lb__stat is-num">{esc(board["colReb"])}</span>
+        <span class="lb__stat is-num">{esc(board["colAst"])}</span>
+        <span class="lb__stat is-num">{esc(board["colTs"])}</span>
+        <span class="lb__stat is-num">{esc(board["colBpm"])}</span>
+        <span class="lb__stat is-num">{esc(board["colWs48"])}</span>
+        <span class="lb__val is-num">{esc(board["colScore"])}</span>
+      </div>
+      <ol class="lb__rows" aria-label="{esc(board["rowsLabel"])}">
 {chr(10).join(rows)}
-          </tbody>
-        </table>
+      </ol>
+      <div class="lb__axis" aria-hidden="true">
+        <div class="lb__ticks">{tick_html}</div>
       </div>
+      <p class="lb__key">{esc(board["key"].format(max=axis_max))}</p>
       <p class="table-note"><strong>{esc(formula["advancedTitle"])}</strong> {esc(formula["advancedText"])}</p>
       <div class="hero__actions hero__actions--flush">
         <a class="button button--primary" href="players.html">{esc(board["allPlayers"].format(count=self.meta["playerCount"]))}</a>
